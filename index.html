@@ -559,11 +559,13 @@ footer .foot-logo{width:58px;height:58px;border-radius:50%;object-fit:cover;disp
 #start .st-num{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(11,61,46,.08);color:var(--green,#0b3d2e);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 #start p{margin:0;font-size:14px;line-height:1.7;color:#33453c}
 @media(max-width:700px){#start .start-strip{grid-template-columns:1fr;gap:12px;padding:16px 0}#start p{font-size:13.5px}}
-.rec-btn{position:fixed;inset-inline-start:14px;bottom:88px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.97);border:1px solid var(--line,#e7dfcf);border-radius:999px;padding:7px 13px 7px 10px;font:inherit;font-size:12.5px;font-weight:700;color:var(--green,#0b3d2e);box-shadow:0 8px 20px rgba(11,61,46,.14);cursor:pointer;max-width:calc(100% - 90px)}
-.rec-btn .rec-ico{width:22px;height:22px;border-radius:50%;background:var(--green,#0b3d2e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;flex:none}
+.rec-btn{position:fixed;inset-inline-start:92px;bottom:26px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.97);border:1px solid var(--line,#e7dfcf);border-radius:999px;padding:7px 13px 7px 10px;font:inherit;font-size:12.5px;font-weight:700;color:var(--green,#0b3d2e);box-shadow:0 8px 20px rgba(11,61,46,.14);cursor:pointer;max-width:calc(100% - 170px)}
+.rec-btn .rec-ico{width:26px;height:26px;border-radius:50%;background:var(--green,#0b3d2e);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .rec-btn .rec-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec-btn[aria-pressed="true"] .rec-ico{background:var(--gold,#c9a45c);color:#1c2a24}
-@media(max-width:520px){.rec-btn{font-size:11.5px;padding:6px 11px 6px 8px;bottom:84px}}
+.rec-btn.is-on{width:46px;height:46px;padding:0;gap:0;justify-content:center;border-radius:50%}
+.rec-btn.is-on .rec-txt{display:none}
+.rec-btn.is-on .rec-ico{width:46px;height:46px;background:transparent}
+@media(max-width:520px){.rec-btn{font-size:11.5px;padding:6px 11px 6px 8px;bottom:24px;inset-inline-start:88px}}
 </style>
 </head>
 <body>
@@ -1021,34 +1023,48 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   setActive();
 })();
 </script>
-<button id="recBtn" class="rec-btn" type="button" aria-pressed="false" aria-label="تلاوة — مشاري راشد العفاسي">
-  <span class="rec-ico">▶</span><span class="rec-txt">تلاوة — مشاري راشد العفاسي</span>
+<button id="recBtn" class="rec-btn is-off" type="button" aria-pressed="false" aria-label="تلاوة — مشاري راشد العفاسي" title="تلاوة — مشاري راشد العفاسي">
+  <span class="rec-ico" aria-hidden="true"></span><span class="rec-txt">تلاوة — مشاري راشد العفاسي</span>
 </button>
-<audio id="recAudio" loop preload="none" src="https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3"></audio>
+<audio id="recAudio" preload="none" playsinline src="https://everyayah.com/data/Alafasy_128kbps/085021.mp3"></audio>
 <script>
 (function(){
   var a=document.getElementById("recAudio"), b=document.getElementById("recBtn");
   if(!a||!b) return;
   var ico=b.querySelector(".rec-ico");
-  function paint(){var on=!a.paused;b.setAttribute("aria-pressed",on?"true":"false");ico.textContent=on?"❚❚":"▶";}
-  function save(on){try{localStorage.setItem("majdRec",on?"1":"0")}catch(e){}}
-  function startOnce(){
-    if(localStorage.getItem("majdRec")==="0") return;
-    a.play().then(paint).catch(function(){paint();});
-    document.removeEventListener("pointerdown",startOnce);
-    document.removeEventListener("scroll",startOnce);
-    document.removeEventListener("keydown",startOnce);
+  var SRC=["https://everyayah.com/data/Alafasy_128kbps/085021.mp3","https://everyayah.com/data/Alafasy_128kbps/085022.mp3"];
+  var i=0;
+  var PAUSE='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.3" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.3" fill="currentColor"/></svg>';
+  var PLAY='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.3v13.4L18.4 12z" fill="currentColor"/></svg>';
+  function paint(){
+    var on=!a.paused;
+    b.classList.toggle("is-on",on); b.classList.toggle("is-off",!on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+    b.setAttribute("aria-label",(on?"إيقاف":"تشغيل")+" تلاوة — مشاري راشد العفاسي");
+    ico.innerHTML=on?PAUSE:PLAY;
   }
+  function save(on){try{localStorage.setItem("majdRec",on?"1":"0")}catch(e){}}
+  a.addEventListener("ended",function(){i=(i+1)%SRC.length;a.src=SRC[i];a.play().then(paint).catch(function(){paint();});});
+  a.addEventListener("play",paint);a.addEventListener("pause",paint);
   b.addEventListener("click",function(e){
     e.stopPropagation();
-    if(a.paused){a.play().then(function(){paint();save(true)}).catch(function(){});}
-    else{a.pause();paint();save(false);}
+    if(a.paused){a.play().then(function(){save(true);paint();}).catch(function(){});}
+    else{a.pause();save(false);paint();}
   });
-  a.addEventListener("play",paint);a.addEventListener("pause",paint);
-  document.addEventListener("pointerdown",startOnce,{once:false});
-  document.addEventListener("scroll",startOnce,{passive:true,once:false});
-  document.addEventListener("keydown",startOnce,{once:false});
-  paint();
+  function go(){
+    a.play().then(function(){save(true);paint();}).catch(function(){paint();});
+  }
+  function arm(){
+    if(localStorage.getItem("majdRec")==="0") return;
+    var evs=["pointerdown","touchstart","scroll","wheel","keydown"];
+    function once(){
+      evs.forEach(function(n){document.removeEventListener(n,once,true);});
+      if(a.paused) go();
+    }
+    evs.forEach(function(n){document.addEventListener(n,once,{capture:true,passive:true});});
+    if(a.paused){a.play().then(function(){save(true);paint();}).catch(function(){});}
+  }
+  paint();arm();
 })();
 </script>
 </body>
