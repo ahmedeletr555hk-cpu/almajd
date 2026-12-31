@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المعلم — أكاديمية المجد (معاينة)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#14532d; --green-2:#1c6b3c; --gold:#dfa93f; --gold-dark:#b97f14; --gold-soft:#f3ddba;
+  --cream:#fff8ea; --bg:#fffdf7; --surface:#fff; --ink:#17352a; --muted:#52665b; --line:#d9e9dd;
+  --shadow:0 14px 36px rgba(13,61,33,.10); --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7; font-size:15px;
+}
+a{color:inherit}
+.wrap{display:grid; grid-template-columns:250px 1fr; min-height:100vh}
+
+/* ===== sidebar ===== */
+.side{
+  background:linear-gradient(170deg,var(--green) 0%,#0f3f23 100%);
+  color:#f6f1e3; padding:22px 16px; position:sticky; top:0; height:100vh;
+  display:flex; flex-direction:column; gap:18px;
+}
+.brand{display:flex; align-items:center; gap:10px; padding:0 6px 14px; border-bottom:1px solid rgba(255,255,255,.14)}
+.brand .mark{
+  width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);
+  display:grid;place-items:center;font-weight:700;color:var(--gold);font-size:18px;flex:0 0 auto;
+}
+.brand b{display:block;font-size:17px;line-height:1.3}
+.brand span{display:block;font-size:11px;letter-spacing:.5px;color:#cfe3d5}
+.user{
+  display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:10px 12px;
+}
+.user .av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#3a2a06;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.user small{display:block;color:#cfe3d5;font-size:11px}
+.user b{font-size:13px;font-weight:600}
+.nav{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.nav button{
+  all:unset; cursor:pointer; display:flex; align-items:center; gap:10px;
+  padding:11px 12px; border-radius:12px; color:#e9f0e9; font-size:14px; font-weight:500;
+  border:1px solid transparent; transition:.15s;
+}
+.nav button:hover{background:rgba(255,255,255,.08)}
+.nav button[aria-selected="true"]{background:#fff; color:var(--green); font-weight:700; border-color:var(--gold)}
+.nav button .ic{width:20px;text-align:center;opacity:.9}
+.side .foot{margin-top:auto; font-size:11px; color:#b9cdbf; padding:0 6px; line-height:1.6}
+
+/* ===== main ===== */
+main{padding:26px 28px 40px; min-width:0}
+.head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:6px}
+.head h1{font-size:23px; margin:0; color:var(--green)}
+.head p{margin:4px 0 0; color:var(--muted); font-size:13px}
+.demo-badge{
+  background:var(--gold-soft); color:#6b4708; border:1px solid #e8c98d;
+  padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap;
+}
+.panel{display:none}
+.panel.on{display:block; animation:fade .18s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* cards */
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0 22px}
+.stat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow)}
+.stat .k{font-size:12px; color:var(--muted); margin-bottom:6px}
+.stat .v{font-size:26px; font-weight:700; color:var(--green); line-height:1.2}
+.stat .s{font-size:11px; color:var(--muted); margin-top:4px}
+.stat.gold .v{color:var(--gold-dark)}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:18px}
+.card h2{font-size:16px; margin:0 0 4px; color:var(--green)}
+.card .sub{font-size:12px; color:var(--muted); margin:0 0 14px}
+
+/* session rows */
+.row{
+  display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px dashed var(--line);
+}
+.row:last-child{border-bottom:0}
+.row .time{
+  background:var(--cream); border:1px solid var(--line); color:var(--green);
+  border-radius:12px; padding:8px 10px; font-weight:700; font-size:13px; min-width:74px; text-align:center;
+}
+.row .who{flex:1; min-width:0}
+.row .who b{display:block; font-size:14px}
+.row .who span{font-size:12px; color:var(--muted)}
+.pill{font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--cream); color:var(--muted); white-space:nowrap}
+.pill.live{background:#e8f6ec; color:#166534; border-color:#bfe3cb}
+.pill.wait{background:#fdf3e2; color:#8a5a06; border-color:#eed6a8}
+
+.btn{
+  all:unset; cursor:pointer; background:var(--green); color:#fff; font-weight:600; font-size:13px;
+  padding:9px 16px; border-radius:12px; text-align:center; white-space:nowrap;
+}
+.btn:hover{background:var(--green-2)}
+.btn.ghost{background:#fff; color:var(--green); border:1.5px solid rgba(20,83,45,.35)}
+.btn.gold{background:var(--gold); color:#3a2a06}
+.btn.sm{padding:7px 12px; font-size:12px}
+
+/* quick actions + earnings */
+.qa{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+.qa-t{
+  all:unset; cursor:pointer; text-align:center; padding:14px 6px; border-radius:14px;
+  border:1px solid var(--line); background:#fffdf9; font-size:12.5px; font-weight:600; color:var(--ink);
+  display:flex; flex-direction:column; align-items:center; gap:8px; transition:.15s;
+}
+.qa-t:hover{border-color:var(--green); background:#fff}
+.qa-ic{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:var(--cream); color:var(--green); font-size:16px; border:1px solid #ecd9b4;
+}
+.earn{background:linear-gradient(160deg,#14532d 0%,#0f3f23 100%); border:0; color:#f6f1e3}
+.earn h2{color:#fff}
+.earn .sub{color:#cfe3d5}
+.earn-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px}
+.earn-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px}
+.earn-grid div{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:10px 12px}
+.earn-grid span{display:block; font-size:11.5px; color:#cfe3d5; margin-bottom:4px}
+.earn-grid b{font-size:22px; color:#fff}
+.earn-note{font-size:11.5px; color:#cfe3d5; line-height:1.6}
+.pill.gold{background:var(--gold-soft); color:#6b4708; border-color:#e8c98d}
+
+/* guide modal */
+.guide{
+  position:fixed; inset:0; background:rgba(13,40,26,.55); display:none; place-items:center;
+  padding:18px; z-index:60;
+}
+.guide.on{display:grid}
+.guide-box{background:#fff; border-radius:22px; max-width:520px; width:100%; padding:22px; box-shadow:0 24px 60px rgba(0,0,0,.28); max-height:88vh; overflow:auto}
+.guide-box h3{margin:0 0 4px; color:var(--green); font-size:18px}
+.guide-box p.lead{margin:0 0 16px; color:var(--muted); font-size:12.5px}
+.step{display:flex; gap:12px; padding:12px 0; border-bottom:1px dashed var(--line)}
+.step:last-of-type{border-bottom:0}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--cream);border:1px solid #ecd9b4;color:var(--gold-dark);display:grid;place-items:center;font-weight:700;flex:0 0 auto;font-size:13px}
+.step b{display:block; font-size:14px; margin-bottom:2px}
+.step span{font-size:12.5px; color:var(--muted); line-height:1.65}
+.guide-foot{display:flex; gap:10px; margin-top:16px}
+.guide-foot .btn{flex:1}
+
+/* students */
+.grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+.stu{border:1px solid var(--line); border-radius:16px; padding:14px; background:#fffdf9}
+.stu .top{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+.stu .av{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
+.stu .av.g{background:var(--gold); color:#3a2a06}
+.stu b{font-size:14px}
+.stu small{color:var(--muted); font-size:12px; display:block}
+.meta{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 10px}
+.bar{height:8px; background:#eef3ee; border-radius:999px; overflow:hidden}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--green),#2f8b52); border-radius:999px}
+.bar.g i{background:linear-gradient(90deg,var(--gold-dark),var(--gold))}
+.prog{font-size:11px; color:var(--muted); margin-top:6px}
+
+/* schedule */
+table{width:100%; border-collapse:collapse; font-size:13px}
+th,td{padding:10px 8px; border-bottom:1px solid var(--line); text-align:right}
+th{color:var(--muted); font-weight:600; font-size:12px; background:#fbfdf9}
+td .chip{display:inline-block; background:var(--cream); border:1px solid var(--line); border-radius:9px; padding:3px 8px; font-size:11px; margin:2px 0}
+td .chip.green{background:#e8f6ec; border-color:#bfe3cb; color:#166534}
+td .chip.gold{background:#fdf3e2; border-color:#eed6a8; color:#8a5a06}
+
+/* attendance */
+.att{display:flex; gap:6px; flex-wrap:wrap}
+.att button{
+  all:unset; cursor:pointer; font-size:12px; padding:6px 12px; border-radius:10px;
+  border:1px solid var(--line); background:#fff; color:var(--muted);
+}
+.att button:hover{border-color:var(--green)}
+.att button[aria-pressed="true"][data-v="present"]{background:#e8f6ec; color:#166534; border-color:#bfe3cb; font-weight:700}
+.att button[aria-pressed="true"][data-v="absent"]{background:#fdecec; color:#a1231f; border-color:#f3c4c2; font-weight:700}
+.att button[aria-pressed="true"][data-v="excused"]{background:#fdf3e2; color:#8a5a06; border-color:#eed6a8; font-weight:700}
+.note{
+  background:var(--cream); border:1px solid #ecd9b4; border-radius:14px; padding:12px 14px;
+  font-size:12px; color:#6b4708; margin-top:16px;
+}
+.note b{color:#5a3b05}
+
+/* accessibility: focus ring, 44px targets */
+:where(button,a,.qa-t,.nav button,.tabbar button):focus-visible{
+  outline:3px solid var(--gold); outline-offset:2px; border-radius:12px;
+}
+.btn{min-height:44px; display:inline-flex; align-items:center; justify-content:center}
+.btn.sm{min-height:44px; padding:10px 14px}
+.att button{min-height:44px; padding:10px 14px; font-size:12.5px}
+.nav button{min-height:44px}
+.tabbar button{min-height:48px}
+.qa-t{min-height:84px}
+.soon{position:relative; opacity:.85}
+.soon .tag{
+  position:absolute; top:6px; inset-inline-start:6px; font-size:10px; font-weight:600;
+  background:var(--gold-soft); color:#6b4708; border:1px solid #e8c98d; border-radius:999px; padding:1px 7px;
+}
+.soon[aria-disabled="true"]{cursor:not-allowed}
+.tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:12px}
+.tblwrap table{min-width:100%}
+
+/* mobile */
+.tabbar{display:none}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  .side{position:static; height:auto; border-radius:0 0 22px 22px; padding:16px}
+  .side .nav,.side .foot{display:none}
+  main{padding:18px 14px 92px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .qa{grid-template-columns:repeat(3,1fr)}
+  .earn-grid{grid-template-columns:repeat(3,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .head h1{font-size:20px}
+  .tabbar{
+    display:grid; grid-template-columns:repeat(4,1fr); position:fixed; inset-inline:0; bottom:0;
+    background:#fff; border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(13,61,33,.08); z-index:20;
+  }
+  .tabbar button{
+    all:unset; cursor:pointer; text-align:center; padding:10px 4px 12px; font-size:11px; color:var(--muted);
+  }
+  .tabbar button .ic{display:block; font-size:17px; margin-bottom:2px}
+  .tabbar button[aria-selected="true"]{color:var(--green); font-weight:700}
+  .row{flex-wrap:wrap}
+  .row .btn{width:100%}
+  .tblwrap table{min-width:620px}
+  table{font-size:12px}
+  th,td{padding:8px 5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <aside class="side">
+    <div class="brand">
+      <div class="mark">م</div>
+      <div>
+        <b>أكاديمية المجد</b>
+        <span>AL-MAJD ACADEMY</span>
+      </div>
+    </div>
+    <div class="user">
+      <div class="av">م</div>
+      <div>
+        <b>معلم تجريبي</b>
+        <small>معلم · لوحة المعلم</small>
+      </div>
+    </div>
+    <nav class="nav" role="tablist" aria-label="أقسام اللوحة">
+      <button role="tab" aria-selected="true" data-tab="home"><span class="ic">⌂</span> الرئيسية</button>
+      <button role="tab" aria-selected="false" data-tab="students"><span class="ic">☰</span> طلابي</button>
+      <button role="tab" aria-selected="false" data-tab="schedule"><span class="ic">▤</span> الجدول</button>
+      <button role="tab" aria-selected="false" data-tab="attendance"><span class="ic">✓</span> الحضور</button>
+    </nav>
+    <div class="foot">
+      معاينة للمراجعة · بيانات تجريبية<br>
+      مفيش بيانات طلاب حقيقية هنا.
+    </div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <div>
+        <h1 id="pageTitle">الرئيسية</h1>
+        <p id="pageSub">نظرة سريعة على حصص النهاردة والطلاب</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="demo-badge">بيانات تجريبية — للمعاينة فقط</div>
+        <button id="authBtn" class="btn sm" type="button">دخول بحساب جوجل</button>
+        <span id="authState" class="pill">مش متصل</span>
+      </div>
+    </div>
+
+    <!-- ===== home ===== -->
+    <section class="panel on" id="panel-home" role="tabpanel">
+      <div class="card" id="liveCard">
+        <h2>بياناتك من قاعدة البيانات</h2>
+        <p class="sub">دي القراءة الحقيقية من Firestore بعد الدخول. لو لسه مفيش بيانات أو مفيش صلاحية، هتقولك السبب هنا.</p>
+        <div id="liveState" class="pill">مستني تسجيل الدخول</div>
+        <div id="liveOut" style="margin-top:10px"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">طلابي</div><div class="v">12</div><div class="s">4 مستويات مختلفة</div></div>
+        <div class="stat gold"><div class="k">حصص النهاردة</div><div class="v">4</div><div class="s">أول حصة 4:00 م</div></div>
+        <div class="stat"><div class="k">محتاجة تقييم</div><div class="v">3</div><div class="s">حصص خلصت ولسه</div></div>
+        <div class="stat"><div class="k">حضور الشهر</div><div class="v">92%</div><div class="s">11 طالب منتظم</div></div>
+      </div>
+
+      <div class="card">
+        <h2>إجراءات سريعة</h2>
+        <p class="sub">أكتر حاجات بتعملها كل يوم، على بعد ضغطة.</p>
+        <div class="qa">
+          <button type="button" class="qa-t soon" aria-disabled="true" title="قريبًا"><span class="tag">قريبًا</span><span class="qa-ic">＋</span>حصة جديدة</button>
+          <button type="button" class="qa-t soon" aria-disabled="true" title="قريبًا"><span class="tag">قريبًا</span><span class="qa-ic">★</span>تقييم الحصص</button>
+          <button type="button" class="qa-t soon" aria-disabled="true" title="قريبًا"><span class="tag">قريبًا</span><span class="qa-ic">↻</span>روابط حصصي</button>
+          <button type="button" class="qa-t soon" aria-disabled="true" title="قريبًا"><span class="tag">قريبًا</span><span class="qa-ic">▤</span>واجبات الطلاب</button>
+          <button type="button" class="qa-t" id="openGuide"><span class="qa-ic">؟</span>دليل الاستخدام</button>
+        </div>
+      </div>
+
+      <div class="card earn">
+        <div class="earn-head">
+          <div>
+            <h2 style="margin:0">مستحقاتي</h2>
+            <p class="sub" style="margin:4px 0 0">ديسمبر 2026 · بيتحسب من الحصص المسجلة في الشيت</p>
+          </div>
+          <span class="pill gold">قيد الحساب</span>
+        </div>
+        <div class="earn-grid">
+          <div><span>حصص الشهر</span><b>29</b></div>
+          <div><span>حصص اتقيّمت</span><b>26</b></div>
+          <div><span>متبقي للتقييم</span><b>3</b></div>
+        </div>
+        <div class="earn-note">المبلغ بيتحدد من سعر الحصة اللي في الشيت، ومش بيتعرض هنا لحد ما تحسبه الإدارة.</div>
+      </div>
+
+      <div class="card">
+        <h2>حصص النهاردة</h2>
+        <p class="sub">المواعيد دي تجريبية. زرار «دخول الحصة» هيفتح رابط Meet بتاع الطالب بعد ما البوابة تتربط بحسابه.</p>
+
+        <div class="row">
+          <div class="time">4:00 م</div>
+          <div class="who"><b>طالب تجريبي ١</b><span>حفظ · الجزء الأول · 45 دقيقة</span></div>
+          <div class="pill live">داخل الحصة</div>
+          <button class="btn sm soon" type="button" aria-disabled="true"><span class="tag">قريبًا</span>دخول الحصة</button>
+        </div>
+        <div class="row">
+          <div class="time">5:00 م</div>
+          <div class="who"><b>طالب تجريبي ٢</b><span>تأسيس · نور البيان · 30 دقيقة</span></div>
+          <div class="pill">لسه</div>
+          <button class="btn sm ghost soon" type="button" aria-disabled="true"><span class="tag">قريبًا</span>دخول الحصة</button>
+        </div>
+        <div class="row">
+          <div class="time">6:30 م</div>
+          <div class="who"><b>طالب تجريبي ٣</b><span>تجويد · أحكام النون · 45 دقيقة</span></div>
+          <div class="pill">لسه</div>
+          <button class="btn sm ghost soon" type="button" aria-disabled="true"><span class="tag">قريبًا</span>دخول الحصة</button>
+        </div>
+        <div class="row">
+          <div class="time">8:00 م</div>
+          <div class="who"><b>طالب تجريبي ٤</b><span>مراجعة · الجزء الثاني · 45 دقيقة</span></div>
+          <div class="pill wait">محتاجة تقييم</div>
+          <button class="btn sm ghost soon" type="button" aria-disabled="true"><span class="tag">قريبًا</span>دخول الحصة</button>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>محتاج تقييم</h2>
+          <p class="sub">حصص خلصت ومستنية تقرير بعد الحصة</p>
+          <div class="row" style="padding-top:6px">
+            <div class="time">أمس</div>
+            <div class="who"><b>طالب تجريبي ٤</b><span>مراجعة الجزء الثاني</span></div>
+            <button class="btn sm gold soon" type="button" aria-disabled="true"><span class="tag">قريبًا</span>اكتب التقييم</button>
+          </div>
+          <div class="row">
+            <div class="time">أمس</div>
+            <div class="who"><b>طالب تجريبي ٥</b><span>حفظ · صفحة 12</span></div>
+            <button class="btn sm gold soon" type="button" aria-disabled="true"><span class="tag">قريبًا</span>اكتب التقييم</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>تنبيهات</h2>
+          <p class="sub">حاجات محتاجة نظرة منك</p>
+          <div class="row" style="padding-top:6px">
+            <div class="time">اليوم</div>
+            <div class="who"><b>اعتذار قبل 24 ساعة</b><span>طالب تجريبي ٢ — الحصة بتتأجل ومش بتتحسب غياب</span></div>
+          </div>
+          <div class="row">
+            <div class="time">أمس</div>
+            <div class="who"><b>باقة قربت تخلص</b><span>طالب تجريبي ١ — فاضل حصتين من 8</span></div>
+          </div>
+          <div class="row">
+            <div class="time">28/12</div>
+            <div class="who"><b>تقرير الشهر جاهز</b><span>12 طالب — محتاج مراجعة قبل الإرسال</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== students ===== -->
+    <section class="panel" id="panel-students" role="tabpanel">
+      <div class="card">
+        <h2>طلابي</h2>
+        <p class="sub">أسماء تجريبية صريحة — مفيش أسماء طلاب حقيقيين في المعاينة.</p>
+        <div class="grid2">
+          <div class="stu">
+            <div class="top"><div class="av">١</div><div><b>طالب تجريبي ١</b><small>حفظ · الجزء الأول</small></div></div>
+            <div class="meta"><span class="pill">باقة 8 حصص</span><span class="pill live">فاضل حصتين</span></div>
+            <div class="bar"><i style="width:75%"></i></div>
+            <div class="prog">6 من 8 حصص · آخر حصة 30/12</div>
+          </div>
+          <div class="stu">
+            <div class="top"><div class="av g">٢</div><div><b>طالب تجريبي ٢</b><small>تأسيس · نور البيان</small></div></div>
+            <div class="meta"><span class="pill">باقة 4 حصص</span><span class="pill wait">اعتذار اليوم</span></div>
+            <div class="bar g"><i style="width:50%"></i></div>
+            <div class="prog">2 من 4 حصص · آخر حصة 29/12</div>
+          </div>
+          <div class="stu">
+            <div class="top"><div class="av">٣</div><div><b>طالب تجريبي ٣</b><small>تجويد · أحكام النون</small></div></div>
+            <div class="meta"><span class="pill">باقة 12 حصة</span><span class="pill live">منتظمة</span></div>
+            <div class="bar"><i style="width:83%"></i></div>
+            <div class="prog">10 من 12 حصة · آخر حصة 30/12</div>
+          </div>
+          <div class="stu">
+            <div class="top"><div class="av g">٤</div><div><b>طالب تجريبي ٤</b><small>مراجعة · الجزء الثاني</small></div></div>
+            <div class="meta"><span class="pill">باقة 16 حصة</span><span class="pill wait">تقييم متأخر</span></div>
+            <div class="bar g"><i style="width:62%"></i></div>
+            <div class="prog">10 من 16 حصة · آخر حصة 29/12</div>
+          </div>
+          <div class="stu">
+            <div class="top"><div class="av">٥</div><div><b>طالب تجريبي ٥</b><small>حفظ · صفحة 12</small></div></div>
+            <div class="meta"><span class="pill">باقة 8 حصص</span><span class="pill live">منتظمة</span></div>
+            <div class="bar"><i style="width:37%"></i></div>
+            <div class="prog">3 من 8 حصص · آخر حصة 30/12</div>
+          </div>
+          <div class="stu">
+            <div class="top"><div class="av g">٦</div><div><b>طالب تجريبي ٦</b><small>تأسيس · الحروف</small></div></div>
+            <div class="meta"><span class="pill">باقة 4 حصص</span><span class="pill">حصة تجريبية</span></div>
+            <div class="bar g"><i style="width:25%"></i></div>
+            <div class="prog">1 من 4 حصص · أول حصة 28/12</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== schedule ===== -->
+    <section class="panel" id="panel-schedule" role="tabpanel">
+      <div class="card">
+        <h2>جدول الأسبوع</h2>
+        <p class="sub">مثال لشكل الجدول. في البوابة الحقيقية بيتقري من بيانات الحصص، وبيتغير لو الطالب أجّل قبل 24 ساعة.</p>
+        <div class="tblwrap"><table>
+          <thead>
+            <tr><th>اليوم</th><th>4:00 م</th><th>5:00 م</th><th>6:30 م</th><th>8:00 م</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>السبت</td><td><span class="chip green">طالب تجريبي ١</span></td><td><span class="chip">طالب تجريبي ٢</span></td><td><span class="chip green">طالب تجريبي ٣</span></td><td><span class="chip gold">مراجعة</span></td></tr>
+            <tr><td>الأحد</td><td><span class="chip green">طالب تجريبي ١</span></td><td><span class="chip">طالب تجريبي ٦</span></td><td><span class="chip">—</span></td><td><span class="chip">—</span></td></tr>
+            <tr><td>الاثنين</td><td><span class="chip">طالب تجريبي ٥</span></td><td><span class="chip green">طالب تجريبي ٤</span></td><td><span class="chip">طالب تجريبي ٣</span></td><td><span class="chip gold">مراجعة</span></td></tr>
+            <tr><td>الثلاثاء</td><td><span class="chip green">طالب تجريبي ١</span></td><td><span class="chip">طالب تجريبي ٢</span></td><td><span class="chip">—</span></td><td><span class="chip">—</span></td></tr>
+            <tr><td>الأربعاء</td><td><span class="chip">طالب تجريبي ٥</span></td><td><span class="chip">طالب تجريبي ٦</span></td><td><span class="chip green">طالب تجريبي ٣</span></td><td><span class="chip">—</span></td></tr>
+            <tr><td>الخميس</td><td><span class="chip green">طالب تجريبي ١</span></td><td><span class="chip">—</span></td><td><span class="chip">طالب تجريبي ٤</span></td><td><span class="chip gold">مراجعة</span></td></tr>
+            <tr><td>الجمعة</td><td><span class="chip">راحة</span></td><td><span class="chip">—</span></td><td><span class="chip">—</span></td><td><span class="chip">—</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="prog" style="margin-top:8px">على الموبايل الجدول بيتسحب أفقيًا.</div>
+      </div>
+      <div class="note"><b>ملاحظة:</b> التأجيل قبل 24 ساعة مش بيتحسب غياب، والحصة بتتعوض. الاعتذار بعد كده بيتحسب زي الغياب.</div>
+    </section>
+
+    <!-- ===== attendance ===== -->
+    <section class="panel" id="panel-attendance" role="tabpanel">
+      <div class="card">
+        <h2>سجل الحضور</h2>
+        <p class="sub">دوس على الحالة عشان تشوف شكل التسجيل. الحفظ الفعلي هيبقى على قاعدة البيانات بعد ما نربطها.</p>
+        <div class="tblwrap"><table>
+          <thead>
+            <tr><th>التاريخ</th><th>الطالب</th><th>الحصة</th><th>الحالة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>30/12</td><td>طالب تجريبي ١</td><td>حفظ · الجزء الأول</td>
+              <td><div class="att" data-row>
+                <button type="button" data-v="present" aria-pressed="true">حاضر</button>
+                <button type="button" data-v="absent" aria-pressed="false">غايب</button>
+                <button type="button" data-v="excused" aria-pressed="false">اعتذار</button>
+              </div></td>
+            </tr>
+            <tr>
+              <td>30/12</td><td>طالب تجريبي ٣</td><td>تجويد · أحكام النون</td>
+              <td><div class="att" data-row>
+                <button type="button" data-v="present" aria-pressed="true">حاضر</button>
+                <button type="button" data-v="absent" aria-pressed="false">غايب</button>
+                <button type="button" data-v="excused" aria-pressed="false">اعتذار</button>
+              </div></td>
+            </tr>
+            <tr>
+              <td>29/12</td><td>طالب تجريبي ٤</td><td>مراجعة · الجزء الثاني</td>
+              <td><div class="att" data-row>
+                <button type="button" data-v="present" aria-pressed="false">حاضر</button>
+                <button type="button" data-v="absent" aria-pressed="true">غايب</button>
+                <button type="button" data-v="excused" aria-pressed="false">اعتذار</button>
+              </div></td>
+            </tr>
+            <tr>
+              <td>29/12</td><td>طالب تجريبي ٢</td><td>تأسيس · نور البيان</td>
+              <td><div class="att" data-row>
+                <button type="button" data-v="present" aria-pressed="false">حاضر</button>
+                <button type="button" data-v="absent" aria-pressed="false">غايب</button>
+                <button type="button" data-v="excused" aria-pressed="true">اعتذار</button>
+              </div></td>
+            </tr>
+            <tr>
+              <td>28/12</td><td>طالب تجريبي ٦</td><td>حصة تجريبية · 30 دقيقة</td>
+              <td><div class="att" data-row>
+                <button type="button" data-v="present" aria-pressed="true">حاضر</button>
+                <button type="button" data-v="absent" aria-pressed="false">غايب</button>
+                <button type="button" data-v="excused" aria-pressed="false">اعتذار</button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table></div>
+        <div class="prog" style="margin-top:8px">على الموبايل الجدول بيتسحب أفقيًا.</div>
+      </div>
+      <div class="note"><b>قاعدة الحضور:</b> الحاضر بيتحسب، والغايب بيتحسب، والاعتذار قبل 24 ساعة مش بيتحسب وبيتعوّض. غياب المعلم بيتعوّض، والتعويض مش بيخصم مرتين.</div>
+    </section>
+  </main>
+</div>
+
+<div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="guide-box">
+    <h3 id="guideTitle">دليل الحصص: كيف تعمل الحصة؟</h3>
+    <p class="lead">جولة سريعة أول مرة تدخل — تقدر تقفلها وتفتحها تاني من «دليل الاستخدام».</p>
+    <div class="step"><div class="n">1</div><div><b>الاستعداد قبل الحصة</b><span>الحصة بتفتح قبل ميعادها بدقيقة، ولو الطالب مدخلش في أول دقايق بتتحسب غياب.</span></div></div>
+    <div class="step"><div class="n">2</div><div><b>دخول الحصة</b><span>من «دخول الحصة» بيفتح رابط Meet بتاع الطالب. الرابط بيظهر للمعلم والطالب صاحب الحصة بس.</span></div></div>
+    <div class="step"><div class="n">3</div><div><b>الاعتذار والتأجيل</b><span>الاعتذار قبل 24 ساعة مش بيتحسب غياب وبيتعوّض. بعد كده بيتحسب زي الغياب.</span></div></div>
+    <div class="step"><div class="n">4</div><div><b>التقييم بعد الحصة</b><span>بعد كل حصة بيتكتب تقرير قصير للطالب. وكل شهر في تقرير مجمّع.</span></div></div>
+    <div class="guide-foot">
+      <button class="btn" type="button" id="guideOk">تمام، فهمت</button>
+      <button class="btn ghost" type="button" id="guideClose">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="tabbar" role="tablist" aria-label="أقسام اللوحة">
+  <button role="tab" aria-selected="true" data-tab="home"><span class="ic">⌂</span>الرئيسية</button>
+  <button role="tab" aria-selected="false" data-tab="students"><span class="ic">☰</span>طلابي</button>
+  <button role="tab" aria-selected="false" data-tab="schedule"><span class="ic">▤</span>الجدول</button>
+  <button role="tab" aria-selected="false" data-tab="attendance"><span class="ic">✓</span>الحضور</button>
+</div>
+
+<script>
+(function(){
+  var titles = {
+    home: ["الرئيسية","نظرة سريعة على حصص النهاردة والطلاب"],
+    students: ["طلابي","كل طالب ومستواه وباقته وآخر حصة"],
+    schedule: ["الجدول","مواعيد الأسبوع لكل طالب"],
+    attendance: ["الحضور","تسجيل حضور وغياب واعتذار لكل حصة"]
+  };
+  var tabs = document.querySelectorAll('[data-tab]');
+  function go(name){
+    document.querySelectorAll('.panel').forEach(function(p){
+      p.classList.toggle('on', p.id === 'panel-' + name);
+    });
+    tabs.forEach(function(t){
+      t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false');
+    });
+    var t = titles[name] || titles.home;
+    document.getElementById('pageTitle').textContent = t[0];
+    document.getElementById('pageSub').textContent = t[1];
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ go(t.dataset.tab); });
+  });
+  var guide = document.getElementById('guide');
+  function openGuide(){ guide.classList.add('on'); }
+  function closeGuide(){ guide.classList.remove('on'); }
+  document.getElementById('openGuide').addEventListener('click', openGuide);
+  document.getElementById('guideOk').addEventListener('click', closeGuide);
+  document.getElementById('guideClose').addEventListener('click', closeGuide);
+  guide.addEventListener('click', function(e){ if(e.target === guide) closeGuide(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeGuide(); });
+  try{
+    if(!localStorage.getItem('majd_guide_seen')){ openGuide(); localStorage.setItem('majd_guide_seen','1'); }
+  }catch(e){}
+
+  document.querySelectorAll('[data-row]').forEach(function(group){
+    group.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        group.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+        b.setAttribute('aria-pressed','true');
+      });
+    });
+  });
+})();
+</script>
+<script type="module">
+import { firebaseConfig as cfg } from './firebase-config.js';
+const btn = document.getElementById('authBtn');
+const state = document.getElementById('authState');
+window.__fb = { status: 'loading' };
+try {
+  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut } =
+    await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+  const { getFirestore, collection, getDocs, limit, query, where, doc, updateDoc, serverTimestamp } =
+    await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+
+  const app = initializeApp(cfg);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+  window.__fb.status = 'ready';
+
+  function paint(user) {
+    if (user) {
+      state.textContent = user.email;
+      state.className = 'pill live';
+      btn.textContent = 'تسجيل الخروج';
+      window.__fb.user = user.email;
+    } else {
+      state.textContent = 'مش متصل';
+      state.className = 'pill';
+      btn.textContent = 'دخول بحساب جوجل';
+      window.__fb.user = null;
+    }
+  }
+
+  // ---- trial sign-in (only with ?trial=1) ----
+  if (new URLSearchParams(location.search).get('trial') === '1') {
+    const box = document.createElement('div');
+    box.className = 'note';
+    box.style.marginTop = '12px';
+    box.innerHTML = '<div style="margin-bottom:8px"><b>دخول تجريبي</b> — حسابات example.test المؤقتة</div>' +
+      '<input id="tEmail" type="email" placeholder="teacher1@example.test" autocomplete="username" style="width:100%;min-height:44px;margin-bottom:8px;padding:0 12px;border-radius:12px;border:1px solid #d7dbe7;font:inherit">' +
+      '<input id="tPass" type="password" placeholder="كلمة السر" autocomplete="current-password" style="width:100%;min-height:44px;margin-bottom:8px;padding:0 12px;border-radius:12px;border:1px solid #d7dbe7;font:inherit">' +
+      '<button id="tGo" type="button" style="min-height:44px;width:100%">دخول بالحساب التجريبي</button>';
+    btn.parentNode.insertBefore(box, btn.nextSibling);
+    box.querySelector('#tGo').addEventListener('click', async () => {
+      const em = box.querySelector('#tEmail').value.trim();
+      const pw = box.querySelector('#tPass').value;
+      state.textContent = 'بدخل...';
+      try { await signInWithEmailAndPassword(auth, em, pw); }
+      catch (e) {
+        state.textContent = 'الدخول فشل';
+        state.className = 'pill wait';
+        window.__fb.error = e.code || String(e);
+        console.warn('trial auth error', e.code || e);
+      }
+    });
+  }
+
+  btn.addEventListener('click', async () => {
+    try {
+      if (auth.currentUser) { await signOut(auth); return; }
+      state.textContent = 'بيفتح نافذة جوجل...';
+      await signInWithPopup(auth, provider);
+    } catch (e) {
+      state.textContent = 'الدخول محتاج تفعيل الدومين';
+      state.className = 'pill wait';
+      window.__fb.error = e.code || String(e);
+      console.warn('auth error', e.code || e);
+    }
+  });
+
+  const liveState = document.getElementById('liveState');
+  const liveOut = document.getElementById('liveOut');
+  function setLive(txt, cls) { liveState.textContent = txt; liveState.className = 'pill ' + (cls || ''); }
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  async function renderTeacherPanel(uid) {
+    const rows = [];
+    try {
+      const mine = await getDocs(query(collection(db, 'students'), where('teacherUid', '==', uid), limit(50)));
+      const studentIds = [];
+      mine.forEach(d => studentIds.push(d.id));
+      for (const sid of studentIds) {
+        const ls = await getDocs(query(collection(db, 'lessons'), where('studentUid', '==', sid), limit(20)));
+        ls.forEach(d => rows.push({ path: d.id, data: d.data() }));
+      }
+    } catch (e) {
+      window.__fb.panel = 'denied:' + (e.code || 'error');
+      return;
+    }
+    window.__fb.panel = 'lessons:' + rows.length;
+
+    const wrap = el('div', 'row');
+    wrap.id = 'teacherPanel';
+    const head = el('div', 'who');
+    head.appendChild(el('b', null, 'حصص طلابي — سجّل الحضور وابعت التقرير'));
+    head.appendChild(el('span', null, 'التعديل مسموح لحصص طلابك أنت بس، والقواعد بترفض غير كده.'));
+    wrap.appendChild(head);
+
+    rows.forEach(r => {
+      const lesson = r.data;
+      const box = el('div', 'note');
+      box.style.marginTop = '10px';
+      const title = el('div', null, (lesson.title || r.path) + ' — ' + (lesson.date || ''));
+      title.style.fontWeight = '700';
+      title.style.marginBottom = '8px';
+      box.appendChild(title);
+
+      const status = el('div', null, 'الحضور الحالي: ' + (lesson.attendance || 'غير مسجل'));
+      status.id = 'att-' + r.path;
+      status.style.marginBottom = '8px';
+      box.appendChild(status);
+
+      const bar = el('div');
+      bar.style.display = 'flex';
+      bar.style.gap = '8px';
+      bar.style.flexWrap = 'wrap';
+      [['present', 'حاضر'], ['absent', 'غايب'], ['excused', 'معتذر']].forEach(([val, label]) => {
+        const b = el('button', null, label);
+        b.type = 'button';
+        b.style.minHeight = '44px';
+        b.style.padding = '0 16px';
+        b.addEventListener('click', async () => {
+          if ((lesson.attendance || '') === val) {
+            status.textContent = 'الحضور مسجل بالفعل: ' + label;
+            status.className = 'pill wait';
+            return;
+          }
+          b.disabled = true;
+          try {
+            await updateDoc(doc(db, 'lessons', r.path), {
+              attendance: val,
+              attendanceMarkedAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            lesson.attendance = val;
+            status.textContent = 'الحضور الحالي: ' + label;
+            status.className = '';
+            window.__fb.lastWrite = 'attendance:' + val;
+          } catch (e) {
+            status.textContent = 'مرفوض: ' + (e.code || e.message || 'error');
+            status.className = 'pill wait';
+            window.__fb.lastWrite = 'denied:' + (e.code || 'error');
+          }
+          b.disabled = false;
+        });
+        bar.appendChild(b);
+      });
+      box.appendChild(bar);
+
+      const ta = el('textarea');
+      ta.rows = 2;
+      ta.placeholder = 'تقرير الحصة (اختياري)';
+      ta.style.width = '100%';
+      ta.style.marginTop = '10px';
+      ta.style.padding = '10px';
+      ta.style.borderRadius = '12px';
+      ta.style.border = '1px solid #d7dbe7';
+      ta.style.font = 'inherit';
+      box.appendChild(ta);
+
+      const send = el('button', null, 'إرسال التقرير');
+      send.type = 'button';
+      send.style.minHeight = '44px';
+      send.style.marginTop = '8px';
+      const res = el('div', null, '');
+      res.style.marginTop = '8px';
+      send.addEventListener('click', async () => {
+        send.disabled = true;
+        try {
+          await updateDoc(doc(db, 'lessons', r.path), {
+            teacherNote: ta.value.trim(),
+            updatedAt: serverTimestamp()
+          });
+          res.textContent = 'اتحفظ التقرير.';
+          window.__fb.lastWrite = 'report';
+        } catch (e) {
+          res.textContent = 'مرفوض: ' + (e.code || e.message || 'error');
+          window.__fb.lastWrite = 'denied:' + (e.code || 'error');
+        }
+        send.disabled = false;
+      });
+      box.appendChild(send);
+      box.appendChild(res);
+      wrap.appendChild(box);
+    });
+
+    liveOut.appendChild(wrap);
+  }
+
+
+  async function renderStudentPanel(uid) {
+    const lessons = [];
+    try {
+      const snap = await getDocs(query(collection(db, 'lessons'), where('studentUid', '==', uid), limit(50)));
+      snap.forEach(d => lessons.push({ path: d.id, data: d.data() }));
+    } catch (e) {
+      window.__fb.studentPanel = 'denied:' + (e.code || 'error');
+      return;
+    }
+    lessons.sort((a, b) => String(a.data.date || '').localeCompare(String(b.data.date || '')));
+    const counts = { present: 0, absent: 0, excused: 0, none: 0 };
+    lessons.forEach(l => {
+      const a = l.data.attendance;
+      if (counts[a] !== undefined) counts[a]++; else counts.none++;
+    });
+    window.__fb.studentPanel = 'lessons:' + lessons.length;
+
+    const wrap = el('div', 'row');
+    wrap.id = 'studentPanel';
+    const head = el('div', 'who');
+    head.appendChild(el('b', null, 'لوحتي — حصصي وحضوري'));
+    head.appendChild(el('span', null, 'قراءة بس: الحضور والتقرير بيسجلهم المعلم. البيانات تجريبية.'));
+    wrap.appendChild(head);
+
+    const sum = el('div', 'note');
+    sum.style.marginTop = '10px';
+    sum.textContent = 'عدد الحصص: ' + lessons.length +
+      ' · حاضر: ' + counts.present + ' · غايب: ' + counts.absent + ' · معتذر: ' + counts.excused +
+      (counts.none ? ' · غير مسجل: ' + counts.none : '');
+    wrap.appendChild(sum);
+
+    if (!lessons.length) {
+      const n = el('div', 'note');
+      n.style.marginTop = '10px';
+      n.textContent = 'مفيش حصص مسجلة للطالب ده لحد الآن.';
+      wrap.appendChild(n);
+    }
+
+    lessons.forEach(l => {
+      const d = l.data;
+      const box = el('div', 'note');
+      box.style.marginTop = '10px';
+      const t = el('div', null, (d.title || l.path) + ' — ' + (d.date || ''));
+      t.style.fontWeight = '700';
+      box.appendChild(t);
+      const att = el('div', null, 'الحضور: ' + (d.attendance || 'غير مسجل'));
+      att.style.marginTop = '6px';
+      box.appendChild(att);
+      if (d.teacherNote) {
+        const note = el('div', null, 'تقرير المعلم: ' + d.teacherNote);
+        note.style.marginTop = '6px';
+        box.appendChild(note);
+      }
+      wrap.appendChild(box);
+    });
+    liveOut.appendChild(wrap);
+  }
+
+  async function renderAdminPanel() {
+    const students = [];
+    const lessons = [];
+    try {
+      const ss = await getDocs(query(collection(db, 'students'), limit(50)));
+      ss.forEach(d => students.push({ path: d.id, data: d.data() }));
+      const ls = await getDocs(query(collection(db, 'lessons'), limit(50)));
+      ls.forEach(d => lessons.push({ path: d.id, data: d.data() }));
+    } catch (e) {
+      window.__fb.adminPanel = 'denied:' + (e.code || 'error');
+      return;
+    }
+    window.__fb.adminPanel = 'students:' + students.length + ' lessons:' + lessons.length;
+
+    const byTeacher = {};
+    students.forEach(s => {
+      const k = s.data.teacherUid || 'غير مسند';
+      byTeacher[k] = (byTeacher[k] || 0) + 1;
+    });
+    const marked = lessons.filter(l => l.data.attendance).length;
+
+    const wrap = el('div', 'row');
+    wrap.id = 'adminPanel';
+    const head = el('div', 'who');
+    head.appendChild(el('b', null, 'لوحة الإدارة — عرض تجريبي'));
+    head.appendChild(el('span', null, 'قراءة بس، وكل البيانات وهمية (example.test).'));
+    wrap.appendChild(head);
+
+    const sum = el('div', 'note');
+    sum.style.marginTop = '10px';
+    sum.textContent = 'الطلاب: ' + students.length + ' · الحصص: ' + lessons.length +
+      ' · حصص مسجل لها حضور: ' + marked + ' · معلمون مسند لهم طلاب: ' + Object.keys(byTeacher).filter(k => k !== 'غير مسند').length;
+    wrap.appendChild(sum);
+
+    const listHead = el('div', 'note');
+    listHead.style.marginTop = '10px';
+    listHead.style.fontWeight = '700';
+    listHead.textContent = 'الطلاب وإسنادهم';
+    wrap.appendChild(listHead);
+
+    students.forEach(s => {
+      const lessonsOf = lessons.filter(l => l.data.studentUid === s.path).length;
+      const row = el('div', 'note');
+      row.style.marginTop = '8px';
+      row.textContent = (s.data.name || s.path) + ' · المعلم: ' + (s.data.teacherUid || 'غير مسند') +
+        ' · حصص: ' + lessonsOf;
+      wrap.appendChild(row);
+    });
+    liveOut.appendChild(wrap);
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    paint(user);
+    liveOut.replaceChildren();
+    if (!user) { setLive('مستني تسجيل الدخول'); return; }
+    setLive('بقرا من Firestore...', 'wait');
+    try {
+      const role = (await user.getIdTokenResult()).claims.role || null;
+      window.__fb.role = role;
+      if (!role) {
+        setLive('الحساب مسجل بس مفيش له دور', 'wait');
+        const n1 = document.createElement('div'); n1.className = 'note';
+        n1.textContent = 'الحساب ده اتسجل دخول، بس مفيش له دور (معلم/طالب/إدارة) في الـclaims. من غير الدور، القواعد بترفض أي قراءة — وده المقصود.';
+        liveOut.replaceChildren(n1);
+        window.__fb.firestore = 'no-claim';
+        return;
+      }
+      const rows = [];
+      if (role === 'student') {
+        const snap = await getDocs(query(collection(db, 'lessons'), where('studentUid', '==', user.uid), limit(20)));
+        snap.forEach(d => rows.push({ path: d.id, data: d.data() }));
+      } else if (role === 'teacher') {
+        const snap = await getDocs(query(collection(db, 'students'), where('teacherUid', '==', user.uid), limit(20)));
+        snap.forEach(d => rows.push({ path: d.id, data: d.data() }));
+      } else {
+        const snap = await getDocs(query(collection(db, 'students'), limit(20)));
+        snap.forEach(d => rows.push({ path: d.id, data: d.data() }));
+      }
+      window.__fb.firestore = 'ok:' + rows.length;
+      setLive('متصل — ' + rows.length + ' صف', 'live');
+      if (!rows.length) {
+        const n2 = document.createElement('div'); n2.className = 'note';
+        n2.textContent = 'الدور: ' + role + ' — مفيش صفوف لسه في قاعدة البيانات.';
+        liveOut.replaceChildren(n2);
+      } else {
+        liveOut.replaceChildren();
+        rows.forEach(r => {
+          const name = r.data.name || r.data.title || r.path;
+          const bits = Object.keys(r.data).filter(k => typeof r.data[k] === 'string').slice(0,3)
+            .map(k => k + ': ' + r.data[k]).join(' · ');
+          const row = document.createElement('div');
+          row.className = 'row';
+          const who = document.createElement('div');
+          who.className = 'who';
+          const b = document.createElement('b');
+          b.textContent = String(name);
+          const sp = document.createElement('span');
+          sp.textContent = String(bits);
+          who.appendChild(b); who.appendChild(sp); row.appendChild(who);
+          liveOut.appendChild(row);
+        });
+        if (role === 'teacher') await renderTeacherPanel(user.uid);
+      }
+      if (role === 'student') await renderStudentPanel(user.uid);
+      if (role === 'admin') await renderAdminPanel();
+    } catch (e) {
+      window.__fb.firestore = 'blocked:' + (e.code || 'error');
+      setLive('القراءة مرفوضة', 'wait');
+      const n3 = document.createElement('div'); n3.className = 'note';
+      n3.textContent = 'القواعد رفضت القراءة (' + (e.code || 'error') + '). ده متوقع لو الدور مش متسجل في الـclaims.';
+      liveOut.replaceChildren(n3);
+      console.warn('firestore error', e.code || e);
+    }
+  });
+} catch (e) {
+  window.__fb.status = 'failed';
+  window.__fb.error = String(e);
+  console.warn('firebase init failed', e);
+}
+</script>
+</body>
+</html>
