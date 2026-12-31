@@ -103,6 +103,46 @@ main{padding:26px 28px 40px; min-width:0}
 .btn.gold{background:var(--gold); color:#3a2a06}
 .btn.sm{padding:7px 12px; font-size:12px}
 
+/* quick actions + earnings */
+.qa{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+.qa-t{
+  all:unset; cursor:pointer; text-align:center; padding:14px 6px; border-radius:14px;
+  border:1px solid var(--line); background:#fffdf9; font-size:12.5px; font-weight:600; color:var(--ink);
+  display:flex; flex-direction:column; align-items:center; gap:8px; transition:.15s;
+}
+.qa-t:hover{border-color:var(--green); background:#fff}
+.qa-ic{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:var(--cream); color:var(--green); font-size:16px; border:1px solid #ecd9b4;
+}
+.earn{background:linear-gradient(160deg,#14532d 0%,#0f3f23 100%); border:0; color:#f6f1e3}
+.earn h2{color:#fff}
+.earn .sub{color:#cfe3d5}
+.earn-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px}
+.earn-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px}
+.earn-grid div{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:10px 12px}
+.earn-grid span{display:block; font-size:11.5px; color:#cfe3d5; margin-bottom:4px}
+.earn-grid b{font-size:22px; color:#fff}
+.earn-note{font-size:11.5px; color:#cfe3d5; line-height:1.6}
+.pill.gold{background:var(--gold-soft); color:#6b4708; border-color:#e8c98d}
+
+/* guide modal */
+.guide{
+  position:fixed; inset:0; background:rgba(13,40,26,.55); display:none; place-items:center;
+  padding:18px; z-index:60;
+}
+.guide.on{display:grid}
+.guide-box{background:#fff; border-radius:22px; max-width:520px; width:100%; padding:22px; box-shadow:0 24px 60px rgba(0,0,0,.28); max-height:88vh; overflow:auto}
+.guide-box h3{margin:0 0 4px; color:var(--green); font-size:18px}
+.guide-box p.lead{margin:0 0 16px; color:var(--muted); font-size:12.5px}
+.step{display:flex; gap:12px; padding:12px 0; border-bottom:1px dashed var(--line)}
+.step:last-of-type{border-bottom:0}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--cream);border:1px solid #ecd9b4;color:var(--gold-dark);display:grid;place-items:center;font-weight:700;flex:0 0 auto;font-size:13px}
+.step b{display:block; font-size:14px; margin-bottom:2px}
+.step span{font-size:12.5px; color:var(--muted); line-height:1.65}
+.guide-foot{display:flex; gap:10px; margin-top:16px}
+.guide-foot .btn{flex:1}
+
 /* students */
 .grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
 .stu{border:1px solid var(--line); border-radius:16px; padding:14px; background:#fffdf9}
@@ -149,6 +189,8 @@ td .chip.gold{background:#fdf3e2; border-color:#eed6a8; color:#8a5a06}
   .side .nav,.side .foot{display:none}
   main{padding:18px 14px 92px}
   .stats{grid-template-columns:repeat(2,1fr)}
+  .qa{grid-template-columns:repeat(3,1fr)}
+  .earn-grid{grid-template-columns:repeat(3,1fr)}
   .grid2{grid-template-columns:1fr}
   .head h1{font-size:20px}
   .tabbar{
@@ -213,6 +255,34 @@ td .chip.gold{background:#fdf3e2; border-color:#eed6a8; color:#8a5a06}
         <div class="stat gold"><div class="k">حصص النهاردة</div><div class="v">4</div><div class="s">أول حصة 4:00 م</div></div>
         <div class="stat"><div class="k">محتاجة تقييم</div><div class="v">3</div><div class="s">حصص خلصت ولسه</div></div>
         <div class="stat"><div class="k">حضور الشهر</div><div class="v">92%</div><div class="s">11 طالب منتظم</div></div>
+      </div>
+
+      <div class="card">
+        <h2>إجراءات سريعة</h2>
+        <p class="sub">أكتر حاجات بتعملها كل يوم، على بعد ضغطة.</p>
+        <div class="qa">
+          <button type="button" class="qa-t"><span class="qa-ic">＋</span>حصة جديدة</button>
+          <button type="button" class="qa-t"><span class="qa-ic">★</span>تقييم الحصص</button>
+          <button type="button" class="qa-t"><span class="qa-ic">↻</span>روابط حصصي</button>
+          <button type="button" class="qa-t"><span class="qa-ic">▤</span>واجبات الطلاب</button>
+          <button type="button" class="qa-t" id="openGuide"><span class="qa-ic">؟</span>دليل الاستخدام</button>
+        </div>
+      </div>
+
+      <div class="card earn">
+        <div class="earn-head">
+          <div>
+            <h2 style="margin:0">مستحقاتي</h2>
+            <p class="sub" style="margin:4px 0 0">ديسمبر 2026 · بيتحسب من الحصص المسجلة في الشيت</p>
+          </div>
+          <span class="pill gold">قيد الحساب</span>
+        </div>
+        <div class="earn-grid">
+          <div><span>حصص الشهر</span><b>29</b></div>
+          <div><span>حصص اتقيّمت</span><b>26</b></div>
+          <div><span>متبقي للتقييم</span><b>3</b></div>
+        </div>
+        <div class="earn-note">المبلغ بيتحدد من سعر الحصة اللي في الشيت، ومش بيتعرض هنا لحد ما تحسبه الإدارة.</div>
       </div>
 
       <div class="card">
@@ -407,6 +477,21 @@ td .chip.gold{background:#fdf3e2; border-color:#eed6a8; color:#8a5a06}
   </main>
 </div>
 
+<div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="guide-box">
+    <h3 id="guideTitle">دليل الحصص: كيف تعمل الحصة؟</h3>
+    <p class="lead">جولة سريعة أول مرة تدخل — تقدر تقفلها وتفتحها تاني من «دليل الاستخدام».</p>
+    <div class="step"><div class="n">1</div><div><b>الاستعداد قبل الحصة</b><span>الحصة بتفتح قبل ميعادها بدقيقة، ولو الطالب مدخلش في أول دقايق بتتحسب غياب.</span></div></div>
+    <div class="step"><div class="n">2</div><div><b>دخول الحصة</b><span>من «دخول الحصة» بيفتح رابط Meet بتاع الطالب. الرابط بيظهر للمعلم والطالب صاحب الحصة بس.</span></div></div>
+    <div class="step"><div class="n">3</div><div><b>الاعتذار والتأجيل</b><span>الاعتذار قبل 24 ساعة مش بيتحسب غياب وبيتعوّض. بعد كده بيتحسب زي الغياب.</span></div></div>
+    <div class="step"><div class="n">4</div><div><b>التقييم بعد الحصة</b><span>بعد كل حصة بيتكتب تقرير قصير للطالب. وكل شهر في تقرير مجمّع.</span></div></div>
+    <div class="guide-foot">
+      <button class="btn" type="button" id="guideOk">تمام، فهمت</button>
+      <button class="btn ghost" type="button" id="guideClose">إغلاق</button>
+    </div>
+  </div>
+</div>
+
 <div class="tabbar" role="tablist" aria-label="أقسام اللوحة">
   <button role="tab" aria-selected="true" data-tab="home"><span class="ic">⌂</span>الرئيسية</button>
   <button role="tab" aria-selected="false" data-tab="students"><span class="ic">☰</span>طلابي</button>
@@ -438,6 +523,18 @@ td .chip.gold{background:#fdf3e2; border-color:#eed6a8; color:#8a5a06}
   tabs.forEach(function(t){
     t.addEventListener('click', function(){ go(t.dataset.tab); });
   });
+  var guide = document.getElementById('guide');
+  function openGuide(){ guide.classList.add('on'); }
+  function closeGuide(){ guide.classList.remove('on'); }
+  document.getElementById('openGuide').addEventListener('click', openGuide);
+  document.getElementById('guideOk').addEventListener('click', closeGuide);
+  document.getElementById('guideClose').addEventListener('click', closeGuide);
+  guide.addEventListener('click', function(e){ if(e.target === guide) closeGuide(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeGuide(); });
+  try{
+    if(!localStorage.getItem('majd_guide_seen')){ openGuide(); localStorage.setItem('majd_guide_seen','1'); }
+  }catch(e){}
+
   document.querySelectorAll('[data-row]').forEach(function(group){
     group.querySelectorAll('button').forEach(function(b){
       b.addEventListener('click', function(){
