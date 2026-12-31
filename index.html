@@ -567,6 +567,9 @@ footer .foot-logo{width:58px;height:58px;border-radius:50%;object-fit:cover;disp
 .rec-btn:focus-visible{outline:2px solid var(--gold,#c9a45c);outline-offset:2px}
 @media(max-width:520px){.rec-btn{bottom:24px;right:12px}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -1026,16 +1029,15 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 <button id="recBtn" class="rec-btn" type="button" aria-pressed="false" aria-label="تلاوة — مشاري راشد العفاسي" title="تلاوة — مشاري راشد العفاسي">
   <span class="rec-ico" aria-hidden="true"></span><span class="rec-lbl">مشاري العفاسي</span>
 </button>
-<audio id="recAudio" preload="none" playsinline src="https://everyayah.com/data/Alafasy_128kbps/085021.mp3"></audio>
+<audio id="recAudio" preload="auto" loop autoplay playsinline src="buruj-21-22.mp3"></audio>
 <script>
 (function(){
   var a=document.getElementById("recAudio"), b=document.getElementById("recBtn");
   if(!a||!b) return;
   var ico=b.querySelector(".rec-ico");
-  var SRC=["https://everyayah.com/data/Alafasy_128kbps/085021.mp3","https://everyayah.com/data/Alafasy_128kbps/085022.mp3"];
-  var i=0;
   var PAUSE='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.3" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.3" fill="currentColor"/></svg>';
   var PLAY='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.3v13.4L18.4 12z" fill="currentColor"/></svg>';
+  if(localStorage.getItem("majdRec")==="0") a.dataset.userPaused="1";
   function paint(){
     var on=!a.paused;
     b.classList.toggle("is-on",on);
@@ -1044,28 +1046,31 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
     ico.innerHTML=on?PAUSE:PLAY;
   }
   function save(on){try{localStorage.setItem("majdRec",on?"1":"0")}catch(e){}}
-  a.addEventListener("ended",function(){i=(i+1)%SRC.length;a.src=SRC[i];a.play().then(paint).catch(function(){paint();});});
+  function tryPlay(){
+    if(a.dataset.userPaused==="1") return;
+    if(!a.paused) return;
+    a.play().then(function(){paint();}).catch(function(){});
+  }
   a.addEventListener("play",paint);a.addEventListener("pause",paint);
   var lt;
   function flash(){b.classList.add("show-lbl");clearTimeout(lt);lt=setTimeout(function(){b.classList.remove("show-lbl")},3200);}
   b.addEventListener("click",function(e){
     e.stopPropagation();flash();
-    if(a.paused){a.play().then(function(){save(true);paint();}).catch(function(){});}
-    else{a.pause();save(false);paint();}
+    if(a.paused){delete a.dataset.userPaused;a.play().then(function(){save(true);paint();}).catch(function(){});}
+    else{a.dataset.userPaused="1";a.pause();save(false);paint();}
   });
-  function arm(){
-    if(localStorage.getItem("majdRec")==="0") return;
-    var evs=["pointerdown","touchstart","touchend","scroll","wheel","keydown","click"];
-    function detach(){evs.forEach(function(n){document.removeEventListener(n,tryPlay,true);});}
-    function tryPlay(e){
-      if(e&&e.target&&b.contains(e.target)) return;
-      if(!a.paused){detach();return;}
-      a.play().then(function(){save(true);paint();detach();}).catch(function(){});
-    }
-    evs.forEach(function(n){document.addEventListener(n,tryPlay,{capture:true,passive:true});});
-    a.play().then(function(){save(true);paint();detach();}).catch(function(){});
+  tryPlay();
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",tryPlay);
+  window.addEventListener("load",tryPlay);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)tryPlay();});
+  var evs=["pointerdown","touchstart","touchend","scroll","wheel","keydown","click"];
+  function once(e){
+    if(e&&e.target&&b.contains(e.target)) return;
+    evs.forEach(function(n){document.removeEventListener(n,once,true);});
+    tryPlay();
   }
-  paint();arm();
+  evs.forEach(function(n){document.addEventListener(n,once,{capture:true,passive:true});});
+  paint();
 })();
 </script>
 </body>
