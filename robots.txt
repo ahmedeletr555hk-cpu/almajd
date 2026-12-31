@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /portal.html
+Disallow: /live.html
+
+Sitemap: https://ahmedeletr555hk-cpu.github.io/almajd/sitemap.xml
