@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية المجد — AL-MAJD ACADEMY</title>
+<style>
+:root{--green:#0b3d2e;--green2:#14532d;--gold:#c9a45c;--cream:#faf6ec;--ink:#1c2a24;--muted:#5b6b62;--card:#fff;--line:#e7dfca}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,236,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--green)}
+.logo .mark{width:44px;height:44px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:22px}
+.logo small{display:block;font-size:11px;letter-spacing:2px;color:var(--gold)}
+.menu{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.menu a:hover{color:var(--green)}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:12px 24px;border-radius:999px;font-weight:700}
+.btn.gold{background:var(--gold);color:#241a05}
+.btn.ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+.hero{background:linear-gradient(160deg,var(--green),var(--green2));color:#fff;padding:72px 0 64px;text-align:center}
+.hero .kicker{color:var(--gold);font-weight:700;letter-spacing:1px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.35;margin:14px auto;max-width:760px}
+.hero p{color:#dce8df;max-width:640px;margin:auto}
+.hero .cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px}
+.stat b{display:block;font-size:24px;color:var(--gold)}
+section{padding:64px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 36px}
+.sec-head .kicker{color:var(--gold);font-weight:800}
+.sec-head h2{font-size:clamp(24px,3.4vw,36px);color:var(--green);margin:8px 0}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 6px 20px rgba(11,61,46,.05)}
+.card .icon{width:52px;height:52px;border-radius:14px;background:#eaf2ec;color:var(--green);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.card h3{color:var(--green);margin-bottom:8px}
+.card p,.card li{color:var(--muted);font-size:15px}
+.card ul{list-style:none;margin-top:12px}
+.card li{padding:5px 0;border-top:1px dashed var(--line)}
+.alt{background:#fff;border-block:1px solid var(--line)}
+.price{text-align:center;position:relative}
+.price.featured{border:2px solid var(--gold);transform:translateY(-8px)}
+.price .tag{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:var(--gold);color:#241a05;font-size:12px;font-weight:800;padding:4px 14px;border-radius:999px}
+.price .amount{font-size:38px;font-weight:800;color:var(--green)}
+.price .amount small{font-size:15px;color:var(--muted)}
+.price .btn{margin-top:18px;width:100%}
+.pay{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pay span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 22px;font-weight:700;color:var(--green)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:14px}
+.faq summary{font-weight:800;color:var(--green);cursor:pointer}
+.faq p{color:var(--muted);margin-top:8px}
+.final{background:var(--green);color:#fff;text-align:center;border-radius:28px;padding:52px 24px}
+.final h2{font-size:clamp(24px,3.4vw,36px);margin-bottom:12px}
+.final p{color:#dce8df;margin-bottom:26px}
+footer{background:#0b3d2e;color:#cfe0d4;padding:48px 0 28px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin-bottom:14px}
+footer a{display:block;padding:4px 0;color:#cfe0d4}
+footer a:hover{color:var(--gold)}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:13px;color:#9db8a7}
+.wa{position:fixed;bottom:20px;left:20px;z-index:60;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:8px}
+.path:before{content:"";position:absolute;top:26px;right:10%;left:10%;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px)}
+.step{text-align:center;padding:0 10px;position:relative}
+.step .dot{width:54px;height:54px;margin:auto;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;border:4px solid var(--cream);box-shadow:0 0 0 2px var(--gold);position:relative;z-index:1}
+.step h3{color:var(--green);margin:14px 0 6px;font-size:17px}
+.step p{color:var(--muted);font-size:14px}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.plan label{display:block;font-weight:700;color:var(--green);margin:16px 0 8px}
+.plan select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+.plan-out{background:var(--green);color:#fff;border-radius:20px;padding:28px}
+.plan-out h3{color:var(--gold);margin-bottom:12px}
+.plan-out li{margin:8px 0 8px 18px;color:#e6efe8}
+.note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bar{height:12px;background:#e9e2cf;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green2));border-radius:999px}
+.ring{width:118px;height:118px;margin:8px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0 72%,#e9e2cf 72% 100%)}
+.ring span{background:#fff;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--green);font-size:22px}
+.center{text-align:center}
+.report{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 14px 36px rgba(11,61,46,.10);position:relative;overflow:hidden}
+.report:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--green),var(--gold),var(--green2))}
+.report .head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:20px}
+.report .head b{color:var(--green);font-size:19px}
+.sample-tag{background:#fdf3d8;color:#7a5410;border:1px dashed var(--gold);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:800}
+.rep-grid{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+.rep-ring{text-align:center;background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:20px 12px}
+.rep-ring .ring{width:132px;height:132px;background:conic-gradient(var(--green) 0 78%,var(--gold) 78% 90%,#e9e2cf 90% 100%)}
+.rep-ring .ring span{width:98px;height:98px;font-size:26px;flex-direction:column;line-height:1.2}
+.rep-ring .ring small{font-size:12px;color:var(--muted);font-weight:700}
+.rep-ring p{color:var(--muted);font-size:14px;margin-top:10px}
+.rep-block{margin-bottom:20px}
+.rep-block h3{color:var(--green);font-size:16px;display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.rep-block h3 .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.rep-block h3 .ic svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.g{background:linear-gradient(140deg,#0b3d2e,#2a9d6e)}.ic.o{background:linear-gradient(140deg,#7a5410,#c9a45c)}.ic.b{background:linear-gradient(140deg,#123f5c,#1f7a8c)}.ic.p{background:linear-gradient(140deg,#3d2a5c,#7a4a8c)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink)}
+.chip i{width:11px;height:11px;border-radius:50%;flex:none}
+.chip .n{font-size:17px;color:var(--green)}
+.dot-g{background:#2a9d6e}.dot-r{background:#c0392b}.dot-o{background:var(--gold)}.dot-b{background:#1f7a8c}
+.rep-bar{margin-bottom:12px}
+.rep-bar .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--ink)}
+.rep-bar .lbl b{color:var(--green)}
+.rep-bar .bar{margin:6px 0 0;height:14px}
+.bar i.f-g{background:linear-gradient(90deg,#2a9d6e,#0b3d2e)}.bar i.f-o{background:linear-gradient(90deg,#e3c47e,var(--gold))}.bar i.f-b{background:linear-gradient(90deg,#2a9db8,#123f5c)}
+.err-chips{display:flex;gap:10px;flex-wrap:wrap}
+.err{background:#fdf3d8;border:1px solid #ecd9a8;color:#6b4d0e;border-radius:14px;padding:8px 14px;font-size:14px;font-weight:700}
+.pkg-dots{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.pkg-dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);background:var(--green)}
+.pkg-dots i.left{background:#fff}
+.pkg-dots span{font-size:14px;color:var(--muted);font-weight:700;margin-inline-start:6px}
+.rep-next{margin-top:6px;background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;border-radius:18px;padding:18px 22px;display:flex;gap:14px;align-items:center}
+.rep-next .ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;flex:none}
+.rep-next .ic svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rep-next b{color:var(--gold);display:block}
+.rep-next p{color:#e6efe8;font-size:15px}
+@media(max-width:760px){.rep-grid{grid-template-columns:1fr}.rep-ring{max-width:280px;margin:auto;width:100%}.report{padding:20px 16px}.rep-next{align-items:flex-start}}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.badge{text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 16px}
+.badge .medal{width:70px;height:70px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dfae,var(--gold));display:grid;place-items:center;font-size:30px;color:#5c430c;box-shadow:inset 0 0 0 4px rgba(255,255,255,.45)}
+.badge h3{color:var(--green);margin:14px 0 6px;font-size:17px}
+.badge p{color:var(--muted);font-size:14px}
+@media(max-width:900px){.path{grid-template-columns:1fr;gap:26px}.path:before{display:none}.plan,.dash{grid-template-columns:1fr}.badges{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.menu{display:none}.foot{grid-template-columns:1fr}.price.featured{transform:none}}
+body{padding-bottom:96px}
+.logo .mark{border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#14532d,var(--green));font-size:20px;line-height:1}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .nav{padding:8px 0;gap:10px}
+  .logo{gap:8px;font-size:16px;min-width:0}
+  .logo .mark{width:36px;height:36px;font-size:17px;flex:none}
+  .logo small{font-size:9px;letter-spacing:1.5px}
+  header .btn{padding:8px 14px;font-size:13px;white-space:nowrap;flex:none}
+  .hero{padding:44px 0 40px}
+  .hero .cta .btn{padding:11px 20px;font-size:15px}
+  .stats{gap:10px;margin-top:32px}
+  .stat{padding:14px 10px;font-size:14px}
+  .stat b{font-size:20px}
+  .wa{width:50px;height:50px;font-size:22px;bottom:14px;left:14px}
+  body{padding-bottom:84px}
+  footer{padding-bottom:96px}
+}
+@media(max-width:520px){.g4{grid-template-columns:1fr}section{padding:44px 0}}
+
+.track{position:relative;overflow:hidden;border:none;color:#fff;transition:transform .35s,box-shadow .35s}
+.track:hover{transform:translateY(-8px);box-shadow:0 18px 36px rgba(11,61,46,.22)}
+.track:before{content:"";position:absolute;inset:-40px auto auto -40px;width:150px;height:150px;border:2px solid rgba(255,255,255,.22);transform:rotate(45deg);border-radius:24px}
+.track:after{content:"  ";position:absolute;bottom:12px;left:18px;color:rgba(255,255,255,.35);letter-spacing:8px}
+.track h3{color:#fff;font-size:20px}.track p,.track li{color:rgba(255,255,255,.88)}.track li{border-color:rgba(255,255,255,.25)}
+.t1{background:linear-gradient(150deg,#0b3d2e,#2a9d6e)}.t2{background:linear-gradient(150deg,#7a5410,#c9a45c)}.t3{background:linear-gradient(150deg,#123f5c,#1f7a8c)}.t4{background:linear-gradient(150deg,#3d2a5c,#7a4a8c)}
+.track .icon{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}
+.track .icon svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 85% 15%,rgba(201,164,92,.35),transparent 32%),radial-gradient(circle at 10% 90%,rgba(255,255,255,.12),transparent 30%);pointer-events:none}
+.hero .wrap{position:relative}
+.sec-head .kicker:before,.sec-head .kicker:after{content:"  ";color:var(--gold);font-size:11px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.path-svg{width:100%;height:26px;display:block;margin-bottom:-8px}
+.step .dot{transition:transform .3s}.step:hover .dot{transform:scale(1.15) rotate(-6deg)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* plan tool up front, visual polish */
+#plan{background:linear-gradient(180deg,#fff,var(--cream));border-bottom:1px solid var(--line)}
+#plan .plan .card{position:relative;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px rgba(11,61,46,.10)}
+#plan .plan .card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--green),var(--gold))}
+#plan label{display:flex;align-items:center;gap:9px}
+#plan label .num{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;flex:none;box-shadow:0 0 0 2px var(--gold)}
+#plan select{border:1.5px solid var(--line);background:var(--cream);font-weight:700;transition:border-color .2s,box-shadow .2s}
+#plan select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.25)}
+.plan-out{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--green),var(--green2));box-shadow:0 18px 40px rgba(11,61,46,.28)}
+.plan-out:before{content:"";position:absolute;top:-18px;left:14px;font-size:90px;color:rgba(201,164,92,.18)}
+.plan-out:after{content:"";position:absolute;bottom:-46px;left:-46px;width:130px;height:130px;border:2px solid rgba(255,255,255,.16);transform:rotate(45deg);border-radius:26px}
+.plan-out h3{font-size:21px;position:relative}
+.plan-out ul{list-style:none;position:relative}
+.plan-out li{margin:10px 0;padding-inline-start:30px;position:relative}
+.plan-out li:before{content:"✓";position:absolute;inset-inline-start:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:#241a05;display:grid;place-items:center;font-size:13px;font-weight:800}
+.plan-out .btn{position:relative;z-index:1}
+@media(max-width:760px){
+  #plan{padding-bottom:118px}
+  .plan-out{padding-bottom:34px;margin-bottom:8px}
+  .wa{width:48px;height:48px;font-size:21px;bottom:12px;left:12px}
+}
+
+/* ===== Large illustrations (no tiny star/diamond marks) ===== */
+.track:after{content:none!important}
+.sec-head .kicker:before,.sec-head .kicker:after{content:none!important}
+.plan-out:before{content:none!important}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;text-align:right}
+.hero-copy .kicker{font-size:16px}
+.hero-copy h1{margin-inline:0}
+.hero-copy p{margin-inline:0}
+.hero-copy .cta{justify-content:flex-start}
+.hero-art{position:relative}
+.hero-art svg{width:100%;max-width:540px;height:auto;display:block;margin:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
+.art-banner{margin:-26px -26px 20px;border-radius:20px 20px 0 0;overflow:hidden;line-height:0}
+.art-banner svg{width:100%;height:190px;display:block}
+.track .art-banner{margin:-26px -26px 18px;background:rgba(255,255,255,.10)}
+.track .art-banner svg{height:138px;transform:scale(.82);transform-origin:center;border-radius:16px}
+.aud{overflow:hidden}
+.aud .art-banner svg{height:164px;transform:scale(.82);transform-origin:center;border-radius:16px}
+.badge .medal svg{width:40px;height:40px;stroke:#5c430c;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;text-align:center;gap:8px}
+ .hero-copy h1,.hero-copy p{margin-inline:auto}
+ .hero-copy .cta{justify-content:center}
+ .hero-art svg{max-width:430px}
+}
+@media(max-width:640px){
+ .art-banner{margin:-20px -20px 16px}
+ .track .art-banner,.aud .art-banner{margin:-20px -20px 16px}
+ .aud .art-banner svg{height:144px;transform:scale(.80)}
+ .track .art-banner svg{height:122px;transform:scale(.80)}
+ .card{padding:20px}
+}
+
+/* ===== Final CTA, footer, FAQ groups, payment cards ===== */
+.final{position:relative;overflow:hidden;background:linear-gradient(150deg,#0b3d2e,#14532d);padding:56px 28px;box-shadow:0 24px 50px rgba(23,97,74,.28)}
+.final:before{content:"";position:absolute;top:-70px;inset-inline-start:-70px;width:210px;height:210px;border:2px solid rgba(201,164,92,.35);transform:rotate(45deg);border-radius:36px}
+.final:after{content:"";position:absolute;bottom:-90px;inset-inline-end:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.35),transparent 65%)}
+.final-art{width:150px;height:150px;margin:0 auto 10px;position:relative;z-index:1}
+.final-art svg{width:100%;height:100%}
+.final h2,.final p,.final .btn{position:relative;z-index:1}
+.final .btn{font-size:17px;padding:14px 34px;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+footer{position:relative;overflow:hidden;background:linear-gradient(160deg,#0b3d2e,#14532d)}
+footer:before{content:"";position:absolute;top:-80px;inset-inline-end:-80px;width:230px;height:230px;border:2px solid rgba(201,164,92,.28);transform:rotate(45deg);border-radius:40px}
+.foot{position:relative}
+.foot-brand .mark-lg{width:74px;height:74px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 35% 30%,#14532d,#0b3d2e);display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;margin-bottom:14px}
+.foot a{display:flex;align-items:center;gap:10px;padding:7px 0}
+.foot a svg{width:22px;height:22px;flex:none;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.copy{position:relative}
+.faq-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.faq-group{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 28px rgba(23,97,74,.08)}
+.faq-group .gicon{width:64px;height:64px;border-radius:20px;background:linear-gradient(140deg,#0b3d2e,#2a9d6e);display:grid;place-items:center;margin-bottom:14px}
+.faq-group .gicon svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.faq-group h3{color:var(--green);margin-bottom:12px;font-size:19px}
+.faq-group details{border:none;border-top:1px dashed var(--line);border-radius:0;padding:12px 2px;margin:0}
+.faq-group summary{font-size:15px}
+.pay-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:820px;margin:auto}
+.pay-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 18px;text-align:center;box-shadow:0 10px 28px rgba(23,97,74,.08)}
+.pay-card .picon{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(140deg,#fdf3d8,#f3dfae);border:2px solid var(--gold);display:grid;place-items:center}
+.pay-card .picon svg{width:44px;height:44px;stroke:#0b3d2e;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pay-card b{color:var(--green);font-size:18px}
+@media(max-width:900px){.faq-groups{grid-template-columns:1fr}.pay-cards{grid-template-columns:1fr;max-width:420px}}
+@media(max-width:640px){
+  footer{padding-bottom:118px}
+  .copy{padding-inline-end:74px;text-align:right}
+  .foot{padding-inline-end:6px}
+  .final{padding:44px 20px}
+  .final-art{width:124px;height:124px}
+}
+
+/* ===== Restore original green + final icon/footer safety ===== */
+.final{padding-top:64px}
+.final-art{margin:6px auto 14px}
+.final-art svg{display:block;overflow:visible}
+@media(max-width:640px){
+  .final{padding-top:56px}
+  .final-art{width:132px;height:132px;margin-top:4px}
+  footer{padding-bottom:176px}
+  body{padding-bottom:120px}
+  .foot-brand,.copy{padding-left:84px}
+  .copy{text-align:right}
+}
+
+/* ===== Final merged: path finder + parent messages ===== */
+#finder{background:linear-gradient(180deg,var(--cream),#fff)}
+.finder-shell{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 18px 44px rgba(11,61,46,.12);position:relative;overflow:hidden}
+.finder-shell:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--gold),var(--green),var(--gold))}
+.finder-progress{height:12px;background:#e9e2cf;border-radius:999px;overflow:hidden;margin:4px 0 24px}
+.finder-progress i{display:block;height:100%;width:33.333%;background:linear-gradient(90deg,var(--gold),var(--green2));border-radius:999px;transition:width .35s ease}
+.finder-step[hidden],.finder-result[hidden]{display:none!important}
+.finder-step h3{color:var(--green);font-size:22px;margin-bottom:6px}
+.finder-step p{color:var(--muted);margin-bottom:18px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.choice{font:inherit;text-align:right;cursor:pointer;background:var(--cream);border:2px solid var(--line);border-radius:20px;padding:20px;min-height:132px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.choice:hover,.choice:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 30px rgba(11,61,46,.12);outline:none}
+.choice .cicon{width:56px;height:56px;border-radius:18px;background:linear-gradient(140deg,var(--green),#2a9d6e);display:grid;place-items:center;margin-bottom:12px}
+.choice .cicon svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.choice b{display:block;color:var(--green);font-size:18px;margin-bottom:4px}
+.choice span{color:var(--muted);font-size:14px;line-height:1.6}
+.finder-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.finder-back{font:inherit;cursor:pointer}
+.finder-result{background:linear-gradient(150deg,var(--green),var(--green2));color:#fff;border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.finder-result:before{content:"";position:absolute;bottom:-70px;inset-inline-end:-70px;width:190px;height:190px;border:2px solid rgba(201,164,92,.4);transform:rotate(45deg);border-radius:34px}
+.finder-result h3{color:var(--gold);font-size:26px;margin-bottom:10px;position:relative}
+.finder-result p{color:#e6efe8;position:relative}
+.finder-result ul{list-style:none;margin:18px 0;position:relative}
+.finder-result li{margin:9px 0;padding-inline-start:30px;position:relative;color:#e6efe8}
+.finder-result li:before{content:"✓";position:absolute;inset-inline-start:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:#241a05;display:grid;place-items:center;font-size:13px;font-weight:800}
+.finder-result .btn{position:relative;z-index:1}
+.parent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.phone{background:#ece5dd;border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:0 16px 36px rgba(11,61,46,.12);overflow:hidden}
+.phone-head{display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;border-radius:18px;padding:12px 14px;margin:-2px -2px 16px}
+.phone-head .avatar{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a9d6e,var(--green));border:2px solid var(--gold);display:grid;place-items:center;font-weight:800;flex:none}
+.phone-head b{display:block;line-height:1.3}
+.phone-head small{color:#cfe0d4}
+.bubble{max-width:92%;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.65;box-shadow:0 2px 5px rgba(0,0,0,.08);position:relative}
+.bubble.academy{background:#dcf8c6;margin-inline-start:auto;border-start-end-radius:4px}
+.bubble.parent{background:#fff;margin-inline-end:auto;border-start-start-radius:4px}
+.bubble b{color:var(--green)}
+.bubble .meta{display:block;text-align:left;color:#7a8a80;font-size:11px;margin-top:5px}
+.bubble .ticks{color:#34b7f1;font-weight:800;letter-spacing:-3px}
+.msg-tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800;margin-bottom:8px}
+@media(max-width:1000px){.parent-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.choice-grid{grid-template-columns:1fr}.choice{min-height:0}.finder-shell{padding:22px 16px}.parent-grid{grid-template-columns:1fr}.phone{max-width:430px;margin:auto;width:100%}}
+@media(prefers-reduced-motion:reduce){.choice,.finder-progress i{transition:none}}
+
+/* ===== No color glow anywhere + realistic WhatsApp parent cards ===== */
+.hero:before,.final:after{content:none!important;background:none!important}
+.hero{background:var(--green)}
+.final,footer{background:#0b3d2e}
+.plan-out,.finder-result,.rep-next{background:var(--green)}
+.hero-art svg{filter:none}
+.logo .mark,.foot-brand .mark-lg,.phone-head .avatar{background:var(--green)}
+.badge .medal{background:var(--gold);box-shadow:none}
+.pay-card .picon{background:#fdf3d8}
+.phone{background:#efeae2;border:1px solid #d8d2c4;border-radius:24px;padding:0 12px 14px}
+.phone-head{background:#075e54;border-radius:0;margin:0 -12px 14px;padding:10px 14px}
+.phone-head .avatar{background:#128c7e;border:none;color:#fff}
+.msg-tag{display:block;width:max-content;margin:0 auto 10px;background:#fff;color:#54656f;border:none;box-shadow:0 1px 2px rgba(11,20,26,.13);font-weight:600}
+.bubble{border-radius:8px;padding:8px 10px 6px;font-size:14.5px;color:#111b21;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+.bubble.academy{background:#d9fdd3;border-start-end-radius:8px}
+.bubble.parent{background:#fff;border-start-start-radius:8px}
+.bubble:before{content:"";position:absolute;top:0;width:8px;height:12px}
+.bubble.academy:before{inset-inline-start:-7px;background:#d9fdd3;clip-path:polygon(100% 0,0 0,100% 100%)}
+.bubble.parent:before{inset-inline-end:-7px;background:#fff;clip-path:polygon(0 0,100% 0,0 100%)}
+.bubble .meta{color:#667781;font-size:11px;margin-top:3px}
+.bubble .ticks{color:#53bdeb}
+/* ===== Short focused page ===== */
+section{padding:42px 0}.sec-head{margin-bottom:24px}.hero{padding:48px 0 42px}.stats{margin-top:28px}
+#plan{padding-bottom:42px}.track .art-banner svg{height:112px}.final{padding:40px 22px}.final-art{width:104px;height:104px}
+footer{padding-top:36px}.price .btn{margin-top:12px}
+@media(max-width:640px){section{padding:34px 0}.hero{padding:36px 0 32px}#plan{padding-bottom:34px}.track .art-banner svg{height:102px}}
+
+/* ===== Balanced smaller icons (doctor feedback) ===== */
+.card .icon{width:42px;height:42px;border-radius:12px;font-size:20px;margin-bottom:12px}
+.track .icon{width:44px;height:44px;border-radius:13px}
+.track .icon svg{width:24px;height:24px}
+.track .art-banner svg{height:92px}
+.aud .art-banner svg{height:110px}
+.art-banner svg{height:130px}
+.choice .cicon{width:44px;height:44px;border-radius:14px}
+.choice .cicon svg{width:26px;height:26px}
+.faq-group .gicon{width:48px;height:48px;border-radius:15px}
+.faq-group .gicon svg{width:27px;height:27px}
+.pay-card .picon{width:56px;height:56px}
+.pay-card .picon svg{width:32px;height:32px}
+.badge .medal{width:54px;height:54px}
+.badge .medal svg{width:30px;height:30px}
+.step .dot{width:44px;height:44px;font-size:17px}
+.hero-art svg{max-width:440px}
+.final-art{width:84px;height:84px}
+.foot-brand .mark-lg{width:56px;height:56px;font-size:26px}
+.wa{width:50px;height:50px;font-size:22px}
+@media(max-width:640px){.track .art-banner svg{height:84px}.aud .art-banner svg{height:96px}.hero-art svg{max-width:340px}}
+
+  /* parent-message images */
+  #parent-messages .shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}
+  @media (max-width:1000px){ #parent-messages .shots{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  #parent-messages .shots img{width:100%;height:auto;max-height:430px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid #e3e8e2;display:block}
+  @media (max-width:700px){ #parent-messages .shots{grid-template-columns:1fr} }
+  /* language toggle */
+  .lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:40px;padding:0 12px;margin-inline-start:8px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+  html[lang="en"] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+  .card .icon{width:42px;height:42px;border-radius:12px;font-size:20px;margin-bottom:12px}
+  .card .icon svg{width:21px;height:21px}
+  #recitation .icon{width:40px;height:40px}
+  #recitation .icon svg{width:20px;height:20px}
+  /* khatma calculator */
+  #khatma .calc{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+  #khatma label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--green,#14532d)}
+  #khatma select,#khatma input{font:inherit;padding:11px 12px;border-radius:12px;border:1px solid #cfdcd2;background:#fff;min-height:44px}
+  #khatma .out{margin-top:16px;font-size:18px;font-weight:700;color:var(--green,#14532d)}
+  #khatma .note{font-size:13px;color:#5b6b60;margin-top:8px}
+  .logo .mark{overflow:hidden}
+  .logo .mark img{width:100%;height:100%;object-fit:contain;display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="mark"><img src="logo.png" alt="" width="40" height="40"></span><span>أكاديمية المجد<small>AL-MAJD ACADEMY</small></span></a>
+    <nav class="menu"><a href="#plan">خطتي</a><a href="#tracks">المسارات</a><a href="#pricing">الباقات</a><a href="#parent-messages">رسائل الأولياء</a><a href="#faq">الأسئلة</a><a href="portal.html">البوابة</a></nav>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button><a class="btn" href="https://wa.me/201148634038">حصة تجريبية مجانية</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-grid"><div class="hero-copy">
+    <div class="kicker">تعليم القرآن الكريم أونلاين · للأطفال والكبار</div>
+    <h1>قرآنٌ يُتلى ويُحفظ، خطوة بخطوة حتى الإتقان</h1>
+    <p>حصص فردية وجماعية بمواعيد مرنة من سن 4 سنوات، وتختار عدد حصصك في الأسبوع بنفسك، مع تقرير بعد كل حصة وتقرير شهري لولي الأمر.</p>
+    <div class="cta">
+      <a class="btn gold" href="https://wa.me/201148634038">احجز حصتك التجريبية</a>
+      <a class="btn ghost" style="color:#fff;border-color:#fff" href="#pricing">اطّلع على الباقات</a>
+    </div></div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 560 440" role="img">
+<defs><linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf8ea"/><stop offset="1" stop-color="#eadfc2"/></linearGradient>
+<linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c87e"/><stop offset="1" stop-color="#b98c3e"/></linearGradient></defs>
+<circle cx="280" cy="215" r="178" fill="rgba(255,255,255,.07)"/>
+<circle cx="280" cy="215" r="178" fill="none" stroke="rgba(201,164,92,.55)" stroke-width="2" stroke-dasharray="4 10"/>
+<path d="M150 392 V205 a130 130 0 0 1 260 0 V392" fill="none" stroke="rgba(201,164,92,.8)" stroke-width="5"/>
+<path d="M172 392 V212 a108 108 0 0 1 216 0 V392" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<path d="M428 62 a52 52 0 1 0 34 82 a42 42 0 1 1 -34 -82Z" fill="url(#hg2)"/>
+<circle cx="118" cy="92" r="7" fill="#e8c87e"/><circle cx="92" cy="150" r="4" fill="#fff" opacity=".7"/><circle cx="486" cy="210" r="5" fill="#e8c87e"/>
+<!-- open mushaf -->
+<path d="M118 300 C175 272 235 272 280 300 C325 272 385 272 442 300 V168 C385 140 325 140 280 168 C235 140 175 140 118 168 Z" fill="url(#hg1)" stroke="#c9a45c" stroke-width="4"/>
+<path d="M280 168 V300" stroke="#c9a45c" stroke-width="3"/>
+<g stroke="#8a9a8e" stroke-width="6" stroke-linecap="round">
+<path d="M148 188 H248"/><path d="M148 214 H248"/><path d="M148 240 H226"/>
+<path d="M312 188 H412"/><path d="M312 214 H412"/><path d="M334 240 H412"/></g>
+<g fill="#c9a45c"><circle cx="258" cy="188" r="5"/><circle cx="302" cy="214" r="5"/><circle cx="238" cy="240" r="5"/></g>
+<!-- rehal stand -->
+<path d="M190 392 L280 306 L370 392 M215 392 L280 330 L345 392" fill="none" stroke="url(#hg2)" stroke-width="13" stroke-linecap="round"/>
+<path d="M150 404 H410" stroke="rgba(201,164,92,.65)" stroke-width="4" stroke-linecap="round"/>
+<!-- hanging lanterns -->
+<g stroke="#c9a45c" stroke-width="3"><path d="M196 96 V132"/><path d="M364 96 V132"/></g>
+<g fill="url(#hg2)"><path d="M178 132 h36 l-6 14 v34 l-12 12 -12 -12 v-34Z"/><path d="M346 132 h36 l-6 14 v34 l-12 12 -12 -12 v-34Z"/></g>
+<g fill="#fff3cf"><rect x="188" y="152" width="16" height="22" rx="7"/><rect x="356" y="152" width="16" height="22" rx="7"/></g>
+</svg></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4 سنوات</b>سن البداية</div>
+      <div class="stat"><b>30 دقيقة</b>حصة تجريبية مجانية</div>
+      <div class="stat"><b>4 مسارات</b>من التأسيس حتى الإتقان</div>
+      <div class="stat"><b>فردي وجماعي</b>بمواعيد مرنة</div>
+    </div>
+  </div>
+</div>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">خطة حفظ شخصية</div><h2>جرّب: ما الخطة المناسبة لك؟</h2><p>اختر مستواك وعدد حصصك، وستظهر لك خطة مبدئية تُضبط نهائيًا في الحصة التجريبية.</p></div>
+    <div class="plan">
+      <div class="card reveal">
+        <label for="lvl"><span class="num">١</span>مستوى الطالب الحالي</label>
+        <select id="lvl"><option value="0">يبدأ من الحروف والقراءة</option><option value="1">يقرأ ويحتاج تصحيح تلاوة وتجويد</option><option value="2">يحفظ أجزاء ويريد إكمال الحفظ</option><option value="3">أتمّ الحفظ ويريد الإتقان والمراجعة</option></select>
+        <label for="ses"><span class="num">٢</span>عدد الحصص شهريًا</label>
+        <select id="ses"><option value="4">4 حصص</option><option value="8" selected>8 حصص</option><option value="12">12 حصة</option><option value="16">16 حصة</option></select>
+        <label for="goal"><span class="num">٣</span>هدف الطالب</label>
+        <select id="goal"><option value="0">بناء أساس صحيح بهدوء</option><option value="1">حفظ منتظم مع تثبيت</option><option value="2">إتقان ومراجعة شاملة</option></select>
+      </div>
+      <div class="plan-out"><h3>خطتك المبدئية</h3><ul id="planOut"></ul><a class="btn gold" href="https://wa.me/201148634038" style="margin-top:16px">ثبّت خطتي في الحصة التجريبية</a></div>
+    </div>
+    <p class="note">خطة إرشادية للتصور فقط؛ الخطة النهائية يضعها المعلم بعد تقييم الطالب في الحصة التجريبية.</p>
+  </div>
+</section>
+
+
+<section id="khatma">
+  <div class="wrap">
+    <div class="card reveal">
+      <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></div>
+      <h3>حاسبة الختمة</h3>
+      <p>اختر ما تريد ختمه وعدد الأسابيع، ويظهر لك مقدار الصفحات في الأسبوع.</p>
+      <div class="calc">
+        <div>
+          <label for="kScope">ما تريد ختمه</label>
+          <select id="kScope"><option value="23">جزء عمّ (23 صفحة)</option><option value="604">المصحف كامل (604 صفحات)</option></select>
+        </div>
+        <div>
+          <label for="kWeeks">عدد الأسابيع</label>
+          <input id="kWeeks" type="number" min="1" max="104" value="4" inputmode="numeric">
+        </div>
+      </div>
+      <p class="out" id="kOut" aria-live="polite"></p>
+      <p class="note">حساب تقديري للصفحات الجديدة فقط، من غير المراجعة. الخطة النهائية يضعها المعلم بعد تقييم الطالب.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tracks">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">البرامج</div><h2>أربعة مسارات، ولكل مسار معيار خروج واضح</h2><p>الانتقال من مسار إلى آخر يكون بتحقيق معيار الخروج في حصة سماع، لا بمرور الوقت.</p></div>
+    <div class="grid g4">
+      <div class="card track t1 reveal"><div class="art-banner" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice"><rect width="400" height="210" fill="rgba(255,255,255,.06)"/><circle cx="330" cy="42" r="58" fill="rgba(255,255,255,.10)"/><circle cx="52" cy="176" r="66" fill="rgba(255,255,255,.08)"/>
+ <g font-family="Tahoma" font-weight="800" text-anchor="middle">
+ <rect x="52" y="96" width="72" height="72" rx="14" fill="#fdf8ea"/><text x="88" y="148" font-size="42" fill="#0b3d2e">ا</text>
+ <rect x="134" y="72" width="72" height="72" rx="14" fill="#c9a45c"/><text x="170" y="124" font-size="42" fill="#fff">ب</text>
+ <rect x="216" y="96" width="72" height="72" rx="14" fill="#fdf8ea"/><text x="252" y="148" font-size="42" fill="#0b3d2e">ت</text></g>
+ <path d="M292 168 C318 152 344 152 366 164 V96 C344 84 318 84 292 100 Z" fill="#fff" opacity=".92"/>
+ <path d="M292 100 V168" stroke="#c9a45c" stroke-width="4"/><g stroke="#9db8a7" stroke-width="5" stroke-linecap="round"><path d="M306 112 H352"/><path d="M306 130 H352"/><path d="M306 148 H338"/></g></svg></div><h3>التأسيس (نور البيان)</h3><p>من الحروف الأولى حتى يقرأ الطالب بنفسه بثقة.</p><ul><li>معيار الخروج: قراءة صفحة كاملة بأخطاء أقل من 5</li></ul></div>
+      <div class="card track t2 reveal"><div class="art-banner" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice"><rect width="400" height="210" fill="rgba(255,255,255,.06)"/><circle cx="200" cy="105" r="86" fill="rgba(255,255,255,.10)"/>
+ <g transform="translate(200 105)"><rect x="-58" y="-58" width="116" height="116" rx="16" fill="none" stroke="#fff" stroke-width="5"/>
+ <rect x="-58" y="-58" width="116" height="116" rx="16" fill="none" stroke="#fdf8ea" stroke-width="5" transform="rotate(45)"/>
+ <circle r="34" fill="#fdf8ea"/><text y="14" text-anchor="middle" font-size="34" font-weight="800" fill="#7a5410" font-family="Tahoma">ت</text></g>
+ <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M56 72 a48 48 0 0 0 0 66"/><path d="M84 56 a72 72 0 0 0 0 98"/><path d="M344 72 a48 48 0 0 1 0 66"/><path d="M316 56 a72 72 0 0 1 0 98"/></g></svg></div><h3>التلاوة والتجويد</h3><p>أحكام التجويد بالتطبيق العملي أثناء التلاوة، حكمًا بعد حكم.</p><ul><li>معيار الخروج: تطبيق 6 أحكام أساسية في صفحة كاملة</li></ul></div>
+      <div class="card track t3 reveal"><div class="art-banner" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice"><rect width="400" height="210" fill="rgba(255,255,255,.06)"/><path d="M332 24 a40 40 0 1 0 26 63 a32 32 0 1 1 -26 -63Z" fill="#fdf8ea"/>
+ <g><rect x="66" y="138" width="210" height="34" rx="10" fill="#fdf8ea"/><rect x="86" y="104" width="210" height="34" rx="10" fill="#d9ecf2"/><rect x="106" y="70" width="210" height="34" rx="10" fill="#fff"/>
+ <g stroke="#7fa8b8" stroke-width="5" stroke-linecap="round"><path d="M132 87 H282"/><path d="M112 121 H262"/><path d="M92 155 H242"/></g></g>
+ <path d="M58 182 H352" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+ <circle cx="70" cy="52" r="8" fill="#fff" opacity=".8"/><circle cx="112" cy="34" r="5" fill="#fff" opacity=".6"/></svg></div><h3>الحفظ</h3><p>مقدار أسبوعي ثابت مع مراجعة قريبة وبعيدة منتظمة.</p><ul><li>معيار الخروج: سماع صفحتين عشوائيتين بدقة 90%</li></ul></div>
+      <div class="card track t4 reveal"><div class="art-banner" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice"><rect width="400" height="210" fill="rgba(255,255,255,.06)"/><circle cx="200" cy="104" r="88" fill="rgba(255,255,255,.10)"/>
+ <rect x="238" y="58" width="112" height="128" rx="12" fill="#fdf8ea" transform="rotate(7 294 122)"/>
+ <g stroke="#b8a888" stroke-width="5" stroke-linecap="round"><path d="M262 92 H328"/><path d="M262 114 H328"/><path d="M262 136 H306"/></g>
+ <circle cx="322" cy="162" r="17" fill="#c9a45c"/><path d="M314 176 l-6 22 14-8 14 8-6-22" fill="#c9a45c"/>
+ <path d="M118 42 h96 v44 c0 38-20 60-48 60 s-48-22-48-60Z" fill="#e8c87e" stroke="#fff" stroke-width="4"/>
+ <path d="M118 62 H82 c0 34 16 50 40 52M214 62 h36 c0 34-16 50-40 52" fill="none" stroke="#e8c87e" stroke-width="11"/>
+ <path d="M166 146 v26M132 186 h68" stroke="#e8c87e" stroke-width="12" stroke-linecap="round"/>
+ <circle cx="166" cy="92" r="24" fill="#fff"/><path d="M154 92 l9 9 17-18" fill="none" stroke="#7a4a8c" stroke-width="6" stroke-linecap="round"/></svg></div><h3>الإتقان</h3><p>تثبيت الحفظ وضبط المتشابهات وتحضير الطالب للإجازة.</p><ul><li>معيار الخروج: اجتياز اختبار سماع متصل</li></ul></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">الباقات الشهرية</div><h2>اختر عدد الحلقات المناسب لوقتك</h2><p>تشمل جميع الباقات متابعة فردية وتحفيزًا مستمرًا ومواعيد مرنة.</p></div>
+    <div class="grid g4">
+      <div class="card price"><h3>البداية</h3><p>4 حلقات في الشهر</p><div class="amount">230 <small>جنيه / شهر</small></div><ul><li>متابعة فردية</li><li>مواعيد مرنة</li></ul><a class="btn" href="https://wa.me/201148634038">اشترك في البداية</a></div>
+      <div class="card price featured"><h3>الهمة</h3><p>8 حلقات في الشهر</p><div class="amount">440 <small>جنيه / شهر</small></div><ul><li>متابعة فردية</li><li>مواعيد مرنة</li></ul><a class="btn" href="https://wa.me/201148634038">اشترك في الهمة</a></div>
+      <div class="card price"><h3>الإتقان</h3><p>12 حلقة في الشهر</p><div class="amount">650 <small>جنيه / شهر</small></div><ul><li>متابعة فردية</li><li>مواعيد مرنة</li></ul><a class="btn" href="https://wa.me/201148634038">اشترك في الإتقان</a></div>
+      <div class="card price"><h3>التميّز</h3><p>16 حلقة في الشهر</p><div class="amount">830 <small>جنيه / شهر</small></div><ul><li>متابعة فردية</li><li>مواعيد مرنة</li></ul><a class="btn" href="https://wa.me/201148634038">اشترك في التميّز</a></div>
+    </div>
+    <p class="note" style="margin-top:26px;font-size:15px"><b>طرق الدفع:</b> تحويل بنكي · محافظ إلكترونية · إنستاباي — تُحدَّد التفاصيل مع الإدارة قبل السداد.</p>
+    </div>
+</section>
+
+<section id="parent-messages" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>رسائل أولياء الأمور</h2><p>رسائل حقيقية منشورة على صفحة الأكاديمية على فيسبوك، كما هي</p></div>
+    <div class="shots"><img src="testimonial-1.jpg" alt="رسالة من ولي أمر على صفحة الأكاديمية" loading="lazy"><img src="testimonial-2.jpg" alt="رسالة من ولي أمر على صفحة الأكاديمية" loading="lazy"><img src="testimonial-3.jpg" alt="رسالة من ولي أمر على صفحة الأكاديمية" loading="lazy"><img src="testimonial-4.jpg" alt="رسالة من ولي أمر على صفحة الأكاديمية" loading="lazy"></div>
+    <div class="card center reveal"><a class="btn" href="https://www.facebook.com/share/1AGx4j3M8t/" target="_blank" rel="noopener">صفحة الأكاديمية على فيسبوك</a></div>
+  </div>
+</section>
+
+<section id="recitation" style="padding:36px 0">
+  <div class="wrap">
+    <div class="card reveal" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 26px">
+      <div class="icon" style="margin:0;flex:none" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div style="flex:1;min-width:220px">
+        <h3 style="margin-bottom:4px">اسمعنا تلاوتك</h3>
+        <p>أرسل مقطعًا صوتيًا قصيرًا من تلاوتك، وسنرد عليك بملاحظات واضحة. <b style="color:var(--green)">يصلك الرد خلال 48 ساعة.</b></p>
+      </div>
+      <a class="btn" href="https://wa.me/201148634038?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%AA%D9%84%D8%A7%D9%88%D8%AA%D9%8A%20%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B9%20%D9%88%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA" target="_blank" rel="noopener">أرسل تلاوتك على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq" style="max-width:760px">
+    <div class="sec-head"><div class="kicker">الأسئلة الشائعة</div><h2>أهم ما تحتاج معرفته</h2></div>
+    <details><summary>ماذا يحدث في الحصة التجريبية؟</summary><p>30 دقيقة مجانًا من سن 4 سنوات: نتعرّف على الطالب، ونقيّم قراءته وحفظه، ونحدد مساره وخطته، دون التزام بالاشتراك.</p></details>
+    <details><summary>كيف أتابع تقدم الطالب وأؤجّل حصة؟</summary><p>يصل تقرير بعد كل حصة وتقرير شهري لولي الأمر. والتأجيل بإشعار قبل الموعد بـ24 ساعة على الأقل، وتُعوّض الحصة في الشهر نفسه.</p></details>
+    <details><summary>ما سياسة الاسترداد؟</summary><p>استرداد كامل خلال أول 7 أيام، وبعد ذلك المتبقي بعد خصم الحصص المنعقدة ورسوم التحويل.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <div class="final-art" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="rgba(255,255,255,.08)" stroke="#c9a45c" stroke-width="3"/><path d="M100 58c-14-12-34-16-52-10v76c18-6 38-2 52 10 14-12 34-16 52-10V48c-18-6-38-2-52 10z" fill="#faf6ec" stroke="#c9a45c" stroke-width="4" stroke-linejoin="round"/><path d="M100 58v76" stroke="#c9a45c" stroke-width="4"/><path d="M62 70c10-3 20-2 28 3M62 86c10-3 20-2 28 3M62 102c10-3 20-2 28 3M110 73c8-5 18-6 28-3M110 89c8-5 18-6 28-3M110 105c8-5 18-6 28-3" stroke="#0b3d2e" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M70 148l30-14 30 14M82 158h36" stroke="#c9a45c" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M152 30a20 20 0 1 0 12 34 24 24 0 0 1-12-34z" fill="#c9a45c"/></svg></div>
+      <h2>ابدأ بحصة تجريبية مجانية</h2>
+      <p>30 دقيقة نتعرّف فيها على الطالب ونقيّم مستواه ونحدد مساره المناسب.</p>
+      <a class="btn gold" href="https://wa.me/201148634038">احجز على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand"><div class="mark-lg">م</div>
+        <h4>أكاديمية المجد لتحفيظ القرآن الكريم وعلومه</h4>
+        <p>تعليم القرآن الكريم أونلاين للأطفال والكبار، بمسارات واضحة ومتابعة مستمرة.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <a href="#tracks"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>المسارات</a><a href="#pricing"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>الباقات</a><a href="#faq"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>الأسئلة الشائعة</a>
+        <a href="https://ahmedeletr555hk-cpu.github.io/almajd/terms.html"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>الشروط والأحكام</a>
+        <a href="https://ahmedeletr555hk-cpu.github.io/almajd/privacy.html"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>سياسة الخصوصية</a>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <a href="https://wa.me/201148634038"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4.6L3 21l4.5-1.3A9 9 0 0 1 21 12z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2.5 1c-.3 1.7-1.5 2.5-3 2.3C10 16 8 14 7.2 8.5 7 7 7.8 5.8 9.5 5.5l1 2.5z"/></svg>واتساب: ‎+201148634038</a>
+        <a href="https://www.facebook.com/share/1AGx4j3M8t/"><svg viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6v4h3v8h4v-8h3l1-4h-4V6.8c0-.5.4-.8.9-.8H15z"/></svg>فيسبوك</a>
+        <a href="https://www.instagram.com/almajdacadmy/"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2"/></svg>إنستجرام</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 أكاديمية المجد — AL-MAJD ACADEMY</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/201148634038" aria-label="واتساب">✆</a>
+
+<script>
+var tracks=["مسار التأسيس: حروف وقراءة صحيحة حتى يقرأ الطالب بنفسه بثقة.","مسار التلاوة والتجويد: تصحيح التلاوة وتطبيق الأحكام حكمًا بعد حكم.","مسار الحفظ: مقدار ثابت كل حصة مع مراجعة قريبة وبعيدة منتظمة.","مسار الإتقان: تثبيت الحفظ وضبط المتشابهات ومراجعة شاملة بالسماع."];
+var goals=["إيقاع هادئ يبني أساسًا صحيحًا دون استعجال.","انتظام أسبوعي يوازن بين الحفظ الجديد والتثبيت.","تركيز على السماع المتصل وقياس الإتقان بانتظام."];
+function buildPlan(){
+  var lvl=+document.getElementById('lvl').value, ses=document.getElementById('ses').value, goal=+document.getElementById('goal').value;
+  var perWeek = ses==4?"حصة واحدة أسبوعيًا":ses==8?"حصتان أسبوعيًا":ses==12?"ثلاث حصص أسبوعيًا":"أربع حصص أسبوعيًا";
+  document.getElementById('planOut').innerHTML =
+    "<li>"+tracks[lvl]+"</li><li>عدد الحصص: "+perWeek+" ("+ses+" حصص شهريًا) بمواعيد مرنة.</li><li>"+goals[goal]+"</li><li>تقرير بعد كل حصة وتقرير شهري لولي الأمر.</li><li>اختبار سماع قبل الانتقال إلى المرحلة التالية.</li>";
+}
+['lvl','ses','goal'].forEach(function(id){document.getElementById(id).addEventListener('change',buildPlan)});
+buildPlan();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+
+
+</script>
+
+<script>
+(function(){
+  var D = {"أكاديمية المجد — AL-MAJD ACADEMY": "Al-Majd Academy — AL-MAJD ACADEMY", "حصة تجريبية مجانية 30 دقيقة": "Free 30-minute trial lesson", "تأسيس · تلاوة وتجويد · حفظ · إتقان": "Foundations · Recitation & Tajweed · Memorization · Mastery", "للتواصل:": "Contact:", "أكاديمية المجد": "Al-Majd Academy", "الرئيسية": "Home", "البرامج": "Programs", "طريقة التعلم": "How learning works", "المعلمون": "Teachers", "الباقات": "Packages", "الأسئلة الشائعة": "FAQ", "التواصل": "Contact", "احجز حصة مجانية": "Book a free lesson", "تعليم القرآن الكريم أونلاين · للأطفال والكبار": "Qur'an learning online · for children and adults", "قرآنٌ يُتلى ويُحفظ،": "A Qur'an recited and memorized,", "خطوة بخطوة حتى الإتقان": "step by step to mastery", "أكاديمية المجد لتعليم القرآن الكريم أونلاين للأطفال والكبار من سن 4 سنوات. حصص فردية وجماعية بمواعيد مرنة، وتختار عدد حصصك في الأسبوع بنفسك.": "Al-Majd Academy teaches the Qur'an online to children and adults from age 4. One-to-one and group lessons on flexible times, and you choose how many lessons you take each week.", "احجز حصتك المجانية": "Book your free lesson", "شوف البرامج": "See the programs", "4 سنوات": "Age 4", "سن البداية للأطفال والكبار": "Starting age for children and adults", "30 دقيقة": "30 minutes", "حصة تجريبية مجانية": "Free trial lesson", "4 مسارات": "4 tracks", "من التأسيس حتى الإتقان": "From foundations to mastery", "فردي وجماعي": "One-to-one and group", "حصص أونلاين بمواعيد مرنة": "Online lessons on flexible times", "البرامج:": "Programs:", "أربعة مسارات": "Four tracks", "كل طالب يمشي في مساره على حسب مستواه، ولكل مسار معيار خروج واضح يعرف به إنه جاهز للخطوة اللي بعدها.": "Each student follows the track that fits their level, and every track has a clear exit standard that shows when they are ready for the next step.", "التأسيس (نور البيان)": "Foundations (Nour al-Bayan)", "من الحروف الأولى لحد ما الطالب يقرأ بنفسه بثقة، بمنهج نور البيان.": "From the first letters until the student reads confidently on their own, using the Nour al-Bayan method.", "معيار الخروج": "Exit standard", "قراءة صفحة كاملة بأخطاء أقل من 5.": "Reading a full page with fewer than 5 mistakes.", "التلاوة والتجويد": "Recitation and Tajweed", "أحكام التجويد بالتطبيق العملي على جزء عمّ، حكمًا بعد حكم أثناء التلاوة.": "Tajweed rules applied in practice on Juz' Amma, rule by rule while reciting.", "تطبيق 6 أحكام أساسية في صفحة كاملة بدون تلقين.": "Applying 6 core rules across a full page with no prompting.", "الحفظ": "Memorization", "مقدار أسبوعي ثابت، مع مراجعة قريبة لآخر 5 صفحات ومراجعة بعيدة لجزء كامل.": "A fixed weekly amount, with a near review of the last 5 pages and a far review of a full juz'.", "سماع صفحتين عشوائيتين بدقة 90%.": "Reciting two random pages at 90% accuracy.", "الإتقان": "Mastery", "تثبيت الحفظ وضبط المتشابهات، وتحضير الطالب للإجازة.": "Locking in memorization, tightening similar passages, and preparing the student for Ijazah.", "اجتياز اختبار سماع متصل.": "Passing a continuous listening test.", "الانتقال من مسار لمسار بيكون": "Moving from one track to another happens", "بتحقيق معيار الخروج في حصة سماع": "by meeting the exit standard in a listening session", "، مش بمرور الوقت.": ", not by time passing.", "طريقة": "How", "التعلم": "learning", "من أول رسالة لحد أول حصة، الموضوع بسيط وواضح.": "From the first message to the first lesson, it is simple and clear.", "30 دقيقة مجانًا، نتعرف فيها على الطالب ونقيّم مستواه الحالي.": "30 minutes free, where we meet the student and assess their current level.", "تحديد المسار": "Choosing the track", "على حسب التقييم، الطالب يدخل المسار المناسب: تأسيس، تلاوة وتجويد، حفظ، أو إتقان.": "Based on the assessment, the student joins the right track: foundations, recitation and tajweed, memorization, or mastery.", "حصص أونلاين بمواعيدك": "Online lessons on your schedule", "حصص فردية أو جماعية، وتختار عدد حصصك في الأسبوع والمواعيد اللي تناسبك.": "One-to-one or group lessons, and you choose how many lessons a week and which times suit you.", "متابعة مستمرة": "Ongoing follow-up", "تقرير بعد كل حصة، وتقرير شهري لولي الأمر يوضح التقدم والخطوة الجاية.": "A report after every lesson, and a monthly report for the parent showing progress and the next step.", "تقرير بعد كل حصة": "A report after every lesson", "تعرف الطالب أخد إيه في الحصة، وإيه المطلوب منه قبل الحصة اللي بعدها.": "What the student covered in the lesson, and what is required before the next one.", "تقرير شهري لولي الأمر": "Monthly parent report", "صورة كاملة عن تقدم الطالب خلال الشهر ومدى قربه من معيار خروج مساره.": "A full picture of the student's progress during the month and how close they are to their track's exit standard.", "نظام": "The follow-up", "المتابعة": "system", "بالتفصيل": "in detail", "كل حصة بتتسجل بنفس البيانات، ودي اللي بيتبني عليها تقرير ولي الأمر.": "Every lesson is recorded with the same data, and the parent report is built on it.", "اللي بيتسجل في كل حصة": "What is recorded for every lesson", "التاريخ · الطالب · المعلم · نوع الحصة (فردية / جماعية / تجريبية) · الحضور (حاضر / غايب / معتذر) · المقرر الجديد من–إلى · درجة الحفظ من 10 · نوع الخطأ المتكرر · مقدار المراجعة ودرجتها · الواجب · ملاحظة المعلم · مقرر الحصة الجاية.": "Date · student · teacher · lesson type (one-to-one / group / trial) · attendance (present / absent / excused) · new portion from–to · memorization score out of 10 · recurring mistake type · amount and grade of review · homework · teacher note · next lesson's portion.", "عدد الحصص (حاضر / غايب / معتذر) · اللي خلصه في الشهر · تطور درجة الحفظ والمراجعة من أول الشهر لآخره · أكثر 3 أخطاء تكررت · حالة الباقة والمتبقي · توصية المعلم للشهر الجاي.": "Lessons (present / absent / excused) · what was completed in the month · how memorization and review scores moved from the start of the month to the end · the 3 most repeated mistakes · package status and remaining lessons · the teacher's recommendation for next month.", "قاعدة الحضور والتعويض": "Attendance and make-up rule", "حاضر = بتتحسب · غايب = بتتحسب · معتذر قبل 24 ساعة = مش بتتحسب وتتعوّض · غياب المعلم = تتعوّض. والتعويض ما يخصمش مرتين.": "Present = counted · absent = counted · excused 24 hours ahead = not counted and made up · teacher absence = made up. A make-up is never deducted twice.", "لكل معلم في الأكاديمية ملف تعريفي واضح، تعرف منه قبل ما تبدأ هو مناسب للطالب ولا لأ.": "Every teacher at the academy has a clear profile, so you know before you start whether they suit the student.", "ملف كل معلم يشمل": "Each teacher's profile covers", "اسألنا على واتساب عن المعلمين المتاحين حاليًا ومواعيدهم، وهنبعت لك ملف المعلم المناسب لسن الطالب ومساره قبل الحصة التجريبية.": "Ask us on WhatsApp about the teachers available now and their times, and we will send you the profile that suits the student's age and track before the trial lesson.", "اسأل عن المعلمين المتاحين": "Ask about available teachers", "الاسم": "Name", "المسارات اللي بيدرّسها": "Tracks they teach", "المؤهلات": "Qualifications", "الإجازة إن وجدت": "Ijazah, if any", "سنوات الخبرة": "Years of experience", "الفئات اللي بيدرّسها": "Age groups they teach", "المواعيد المتاحة": "Available times", "الشهرية": "Monthly", "اختر عدد الحلقات اللي يناسب وقت الطالب. كل الباقات فيها متابعة فردية، تحفيز مستمر، ومواعيد مرنة.": "Choose the number of lessons that suits the student's time. Every package includes one-to-one follow-up, steady encouragement, and flexible times.", "البداية": "Start", "4 حلقات في الشهر": "4 lessons a month", "جنيه / شهر": "EGP / month", "حوالي 57.5 جنيه للحلقة": "about 57.5 EGP per lesson", "متابعة فردية": "One-to-one follow-up", "تحفيز مستمر": "Steady encouragement", "مواعيد مرنة": "Flexible times", "اشترك في البداية": "Subscribe to Start", "الهمة": "Himmah", "8 حلقات في الشهر": "8 lessons a month", "55 جنيهًا للحلقة": "55 EGP per lesson", "اشترك في الهمة": "Subscribe to Himmah", "12 حلقة في الشهر": "12 lessons a month", "حوالي 54 جنيهًا للحلقة": "about 54 EGP per lesson", "اشترك في الإتقان": "Subscribe to Itqan", "التميّز": "Excellence", "16 حلقة في الشهر": "16 lessons a month", "حوالي 52 جنيهًا للحلقة": "about 52 EGP per lesson", "اشترك في التميّز": "Subscribe to Excellence", "الدعم": "Support", "إحنا معاك قبل الحصة وبعدها.": "We are with you before the lesson and after it.", "دعم على واتساب": "Support on WhatsApp", "للاستفسار والحجز وتغيير المواعيد، كلمنا على 01148634038 أو من زرار الواتساب تحت.": "For questions, booking and changing times, message us on 01148634038 or use the WhatsApp button below.", "متابعة الحصص": "Lesson follow-up", "تقرير بعد كل حصة، وتقرير شهري لولي الأمر، وأي استفسار عن تقدم الطالب بنرد عليه من نفس الرقم.": "A report after every lesson, a monthly parent report, and any question about the student's progress answered from the same number.", "خصوصية الطالب": "Student privacy", "مواعيد حصص كل طالب وروابط الاجتماعات مكانها بوابة خاصة بالطالب والمعلم بعد تسجيل الدخول، ومش منشورة على الموقع العام.": "Each student's lesson times and meeting links live in a private portal for the student and teacher after sign-in, and are not published on the public site.", "الأسئلة": "Common", "الشائعة": "questions", "كل اللي محتاج تعرفه قبل ما تبدأ، بما فيه سياسة التأجيل والاسترداد.": "Everything you need to know before starting, including the postponement and refund policy.", "من سن كام يقدر الطالب يبدأ؟": "From what age can a student start?", "من سن 4 سنوات وطالع، أطفال وكبار. في الحصة التجريبية المجانية بنقيّم المستوى ونحدد المسار المناسب.": "From age 4 and up, children and adults. In the free trial lesson we assess the level and set the right track.", "الحصة التجريبية مجانية فعلًا؟": "Is the trial lesson really free?", "أيوه، حصة تجريبية مجانية مدتها 30 دقيقة، تتعرف فيها على طريقة التعلم ونقيّم مستوى الطالب قبل أي اشتراك.": "Yes, a free 30-minute trial lesson where you see how learning works and we assess the student's level before any subscription.", "الحصص فردية ولا جماعية؟ وعددها في الأسبوع؟": "Are lessons one-to-one or group? How many a week?", "متاح الاتنين: حصص فردية وجماعية أونلاين، والطالب يختار عدد حصصه في الأسبوع والمواعيد اللي تناسبه.": "Both are available: one-to-one and group lessons online, and the student chooses how many lessons a week and which times suit them.", "إزاي بتابع تقدم الطالب؟": "How do I follow the student's progress?", "بيوصلك تقرير بعد كل حصة، وتقرير شهري لولي الأمر يوضح التقدم والخطوة الجاية.": "You get a report after every lesson, and a monthly parent report showing progress and the next step.", "لو عايز أأجل حصة؟": "What if I want to postpone a lesson?", "تقدر تأجل الحصة بإشعار قبل موعدها بـ24 ساعة على الأقل، والحصة بتتعوّض في موعد تاني.": "You can postpone a lesson with at least 24 hours' notice, and it is made up at another time.", "الحصة بتتحسب إمتى؟": "When is a lesson counted?", "الحاضر بتتحسب حصته، والغايب بدون اعتذار بتتحسب حصته برضه. المعتذر قبل الموعد بـ24 ساعة على الأقل حصته مش بتتحسب وبتتعوّض. ولو الغياب من المعلم، الحصة بتتعوّض من غير ما تتخصم مرتين.": "A present student's lesson is counted, and an absent student's lesson without notice is counted too. A lesson excused at least 24 hours ahead is not counted and is made up. If the teacher is absent, the lesson is made up without being deducted twice.", "سياسة الاسترداد إيه؟": "What is the refund policy?", "استرداد كامل خلال أول 7 أيام من الاشتراك. وبعد كده، يرجع المبلغ المتبقي بعد خصم قيمة الحصص اللي تمت فعلًا.": "A full refund within the first 7 days of subscription. After that, the remaining amount is returned after deducting the value of lessons actually delivered.", "احجز حصتك التجريبية": "Book your trial lesson", "المجانية": "free of charge", "30 دقيقة مجانًا من غير أي التزام. كلمنا واتساب أو اتصال، أو املأ النموذج وهنجهز لك الرسالة جاهزة للإرسال.": "30 minutes free with no commitment. Message us on WhatsApp or call, or fill the form and we will have the message ready to send.", "واتساب": "WhatsApp", "اتصال": "Call", "جهّز رسالة الحجز": "Prepare the booking message", "املأ البيانات، وهنفتح واتساب والرسالة مكتوبة جاهزة — دوس إرسال بس.": "Fill in the details and we will open WhatsApp with the message written and ready — just press send.", "اسم الطالب": "Student name", "العمر": "Age", "نوع الحصص": "Lesson type", "فردية": "One-to-one", "جماعية": "Group", "لسه مش عارف": "Not sure yet", "المسار": "Track", "مش عارف، عايز تقييم": "Not sure, I want an assessment", "الباقة": "Package", "حصة تجريبية مجانية الأول": "Free trial lesson first", "البداية (4 حلقات — 230 جنيه)": "Start (4 lessons — 230 EGP)", "الهمة (8 حلقات — 440 جنيه)": "Himmah (8 lessons — 440 EGP)", "الإتقان (12 حلقات — 650 جنيه)": "Itqan (12 lessons — 650 EGP)", "التميّز (16 حلقات — 830 جنيه)": "Excellence (16 lessons — 830 EGP)", "ابعت على واتساب": "Send on WhatsApp", "تعليم القرآن الكريم أونلاين — تأسيس · تلاوة وتجويد · حفظ · إتقان": "Qur'an learning online — Foundations · Recitation & Tajweed · Memorization · Mastery", "واتساب — حصة مجانية": "WhatsApp — free lesson", "ليه المجد": "Why Al-Majd", "ليه المجد؟": "Why Al-Majd?", "ست نقاط واضحة، كلها من طريقة الشغل الفعلية.": "Six clear points, all taken from how the academy actually works.", "حصة تجريبية 30 دقيقة مجانًا": "A free 30-minute trial lesson", "قبل أي اشتراك: نتعرف على الطالب ونقيّم مستواه الحالي.": "Before any subscription: we meet the student and assess their current level.", "أربعة مسارات بمعيار خروج واضح": "Four tracks with a clear exit standard", "كل مسار له معيار خروج مكتوب، والانتقال بتحقيقه مش بمرور الوقت.": "Every track has a written exit standard, and students move on by meeting it, not by time passing.", "فردي أو جماعي، وأنت تختار": "One-to-one or group, your choice", "عدد الحصص في الأسبوع والمواعيد بتختارها بنفسك.": "You choose how many lessons a week, and at which times.", "تقرير بعد كل حصة وتقرير شهري": "A report after every lesson and a monthly report", "كل حصة بتتسجل بنفس البيانات، وولي الأمر بيشوف التقدم والخطوة الجاية.": "Every lesson is recorded with the same data, and the parent sees the progress and the next step.", "استرداد كامل خلال أول 7 أيام": "Full refund within the first 7 days", "وبعد كده يرجع المبلغ المتبقي بعد خصم الحصص اللي تمت فعلًا.": "After that, the remaining amount is returned after deducting the lessons actually delivered.", "خصوصية الطالب محفوظة": "The student's privacy is protected", "مواعيد الحصص وروابط الاجتماعات في بوابة خاصة بعد تسجيل الدخول، مش على الموقع العام.": "Lesson times and meeting links live in a private portal after sign-in, not on the public site.", "الدفع:": "Payment:", "طرق متاحة": "ways to pay", "الطرق المتاحة للاشتراك. مفيش أرقام حسابات على الموقع، والتفاصيل بتتحدد مع الإدارة.": "The ways you can pay for a subscription. No account numbers are published on the site; details are agreed with the academy.", "تحويل بنكي": "Bank transfer", "تحويل من حسابك البنكي لحساب الأكاديمية.": "A transfer from your bank account to the academy's account.", "محافظ إلكترونية": "E-wallets", "دفع من محفظة الموبايل.": "Paying from a mobile wallet.", "إنستاباي": "InstaPay", "تحويل فوري من تطبيق إنستاباي.": "An instant transfer from the InstaPay app.", "روابط التواصل": "Social links", "صفحة الأكاديمية على فيسبوك، والواتساب على نفس الرقم.": "The academy's Facebook page, and WhatsApp on the same number.", "فيسبوك": "Facebook", "صفحة أكاديمية المجد على فيسبوك": "Al-Majd Academy on Facebook", "لمين المجد؟": "Who is Al-Majd for?", "نفس المسارات، بنفس معيار الخروج، لكل الأعمار من 4 سنوات.": "The same tracks, with the same exit standard, for every age from 4 up.", "أطفال": "Children", "من 4 سنوات وطالع: تأسيس وتلاوة وحفظ، مع تقرير بعد كل حصة وتقرير شهري لولي الأمر.": "From age 4 up: foundations, recitation and memorization, with a report after every lesson and a monthly report for the parent.", "نساء": "Women", "حصص فردية أو جماعية أونلاين، وتختار عدد الحصص والمواعيد اللي تناسبك.": "One-to-one or group lessons online, and you choose how many lessons and which times.", "رجال": "Men", "الإتقان (12 حلقة — 650 جنيه)": "Itqan (12 lessons — 650 EGP)", "التميّز (16 حلقة — 830 جنيه)": "Excellence (16 lessons — 830 EGP)", "إنستجرام": "Instagram", "صفحة الأكاديمية على إنستجرام": "Al-Majd Academy on Instagram", "صفحة الأكاديمية على فيسبوك، وإنستجرام، والواتساب على نفس الرقم.": "The academy's Facebook page, Instagram, and WhatsApp on the same number.", "أدفع إزاي؟": "How do I pay?", "الطرق المتاحة: تحويل بنكي، محافظ إلكترونية، وإنستاباي. مفيش أرقام حسابات على الموقع، وتفاصيل الدفع بتتحدد مع إدارة الأكاديمية.": "The available ways are bank transfer, e-wallets and InstaPay. No account numbers are published on the site; payment details are agreed with the academy.", "الاشتراك شهري ولا أسبوعي؟": "Is the subscription monthly or weekly?", "الاشتراك شهري، والطالب يختار عدد الحصص في الشهر من الباقات المعروضة على الموقع.": "The subscription is monthly, and the student chooses how many lessons a month from the packages shown on the site.", "من 4 سنوات وطالع: تأسيس بالحروف، تلاوة وتجويد، وحفظ بمقدار أسبوعي ثابت. حصص فردية أو جماعية أونلاين، وتقرير بعد كل حصة وتقرير شهري لولي الأمر.": "From age 4 up: foundations with the letters, recitation and tajweed, and memorization at a fixed weekly amount. One-to-one or group lessons online, a report after every lesson, and a monthly report for the parent.", "نفس المسارات الأربعة ومعايير الخروج، حصص فردية أو جماعية أونلاين، والطالبة تختار عدد الحصص في الشهر والمواعيد اللي تناسبها.": "The same four tracks and exit standards, one-to-one or group lessons online, and the student chooses how many lessons a month and which times suit her.", "نفس المسارات الأربعة ومعايير الخروج، حصص فردية أو جماعية أونلاين، وتختار عدد الحصص في الشهر والمواعيد اللي تناسبك.": "The same four tracks and exit standards, one-to-one or group lessons online, and you choose how many lessons a month and which times suit you.", "الشروط والأحكام": "Terms and conditions", "سياسة الخصوصية": "Privacy policy", "الخصوصية": "Privacy", "بالحجز بتوافق على الشروط والأحكام وسياسة الخصوصية.": "By booking you agree to the terms and conditions and the privacy policy.", "تصحيح التلاوة والتسميع": "Recitation and listening correction", "رسائل أولياء الأمور": "Messages from parents", "رسائل حقيقية منشورة على صفحة الأكاديمية على فيسبوك، زي ما هي.": "Real messages published on the academy's Facebook page, shown as they are.", "تعليم القرآن الكريم عن بُعد · للأطفال والكبار": "Qur'an learning online · for children and adults", "تعلَّم القرآن الكريم عن بُعد": "Learn the Qur'an online", "حصص فردية مع معلمين مجازين": "One-to-one lessons with certified teachers", "أكاديمية المجد: حصص فردية وجماعية للأطفال والكبار من سن 4 سنوات، بمواعيد مرنة تختارها بنفسك.": "Al-Majd Academy: one-to-one and group lessons for children and adults from age 4, on flexible times you choose.", "احجز حصتك التجريبية المجانية": "Book your free trial lesson", "تعرّف على المسارات": "Explore the tracks", "لكل طالب مساره حسب مستواه، ولكل مسار معيار خروج واضح يُعرف به أنه جاهز للخطوة التالية.": "Each student follows the track that suits their level, and every track has a clear exit standard showing they are ready for the next step.", "من الحروف الأولى إلى قراءة مستقلة واثقة، بمنهج نور البيان.": "From the first letters to confident independent reading, with the Nour al-Bayan method.", "أحكام التجويد تطبيقًا عمليًا على جزء عمّ، حكمًا بعد حكم.": "Tajweed rules applied in practice on Juz' Amma, rule by rule.", "مقدار أسبوعي ثابت، مع مراجعة قريبة لآخر خمس صفحات ومراجعة بعيدة لجزء كامل.": "A fixed weekly portion, with near revision of the last five pages and far revision of a full juz'.", "تثبيت الحفظ وضبط المتشابهات، والتحضير للإجازة.": "Consolidating memorization, mastering similar verses, and preparing for certification.", "الانتقال بين المسارات يكون بتحقيق معيار الخروج في حصة سماع، لا بمرور الوقت.": "Moving between tracks happens by meeting the exit standard in a listening lesson, not by the passage of time.", "من أول رسالة إلى أول حصة، الخطوات واضحة.": "From the first message to the first lesson, the steps are clear.", "ثلاثون دقيقة مجانًا نتعرّف فيها على الطالب ونقيّم مستواه.": "Thirty free minutes to meet the student and assess their level.", "حسب التقييم يدخل الطالب مساره: تأسيس، تلاوة وتجويد، حفظ، أو إتقان.": "Based on the assessment the student joins a track: foundations, recitation and tajweed, memorization, or mastery.", "حصص فردية أو جماعية، تختار عددها في الأسبوع والمواعيد المناسبة لك.": "One-to-one or group lessons; you choose how many each week and the times that suit you.", "تقرير بعد كل حصة وتقرير شهري لولي الأمر يوضح التقدم والخطوة التالية.": "A report after every lesson and a monthly parent report showing progress and the next step.", "ما أخذه الطالب في الحصة، وما المطلوب منه قبل الحصة التالية.": "What the student covered in the lesson and what is required before the next one.", "صورة كاملة عن تقدم الطالب خلال الشهر وقربه من معيار خروج مساره.": "A full picture of the student's monthly progress and how close they are to their track's exit standard.", "كل حصة تُسجَّل بالبيانات نفسها، وعليها يُبنى تقرير ولي الأمر.": "Every lesson is recorded with the same data, and the parent report is built on it.", "ما يُسجَّل في كل حصة": "What is recorded in every lesson", "التاريخ والطالب والمعلم ونوع الحصة": "Date, student, teacher and lesson type", "الحضور: حاضر أو غائب أو معتذر": "Attendance: present, absent or excused", "المقرر الجديد، ودرجة الحفظ من 10": "New portion, and memorization score out of 10", "الخطأ المتكرر، ومقدار المراجعة ودرجتها": "Recurring mistake, and the amount and score of revision", "الواجب، وملاحظة المعلم، ومقرر الحصة القادمة": "Homework, teacher's note, and the next lesson's portion", "التقرير الشهري لولي الأمر": "Monthly parent report", "عدد الحصص: حاضر أو غائب أو معتذر": "Lessons: present, absent or excused", "ما أُنجز خلال الشهر": "What was completed during the month", "تطور درجة الحفظ والمراجعة": "How the memorization and revision scores changed", "أكثر ثلاثة أخطاء تكررت": "The three most repeated mistakes", "حالة الباقة والمتبقي منها": "Package status and remaining lessons", "توصية المعلم للشهر القادم": "Teacher's recommendation for next month", "الحضور والتعويض": "Attendance and make-up", "حاضر: تُحسب الحصة": "Present: the lesson counts", "غائب دون اعتذار: تُحسب الحصة": "Absent without notice: the lesson counts", "معتذر قبل 24 ساعة: لا تُحسب، وتُعوَّض": "Excused 24 hours ahead: it does not count and is made up", "غياب المعلم: تُعوَّض الحصة دون خصم مرتين": "Teacher absence: the lesson is made up, not deducted twice", "لكل معلم ملف تعريفي واضح، تعرف منه قبل البدء مدى مناسبته للطالب.": "Every teacher has a clear profile so you know, before starting, how well they suit the student.", "اسألنا على واتساب عن المعلمين المتاحين ومواعيدهم، ونرسل لك ملف المعلم المناسب لسن الطالب ومساره قبل الحصة التجريبية.": "Ask us on WhatsApp about available teachers and their times, and we will send the profile that suits the student's age and track before the trial lesson.", "المسارات التي يدرّسها": "Tracks taught", "الفئات التي يدرّسها": "Age groups taught", "لماذا المجد؟": "Why Al-Majd?", "ست نقاط قصيرة، كلها من طريقة العمل الفعلية.": "Six short points, all from how we actually work.", "معلمون مجازون": "Certified teachers", "إجازة بالسند، ومعلمات لحصص النساء.": "Certified with an authentic chain, and female teachers for women's lessons.", "ثلاثون دقيقة قبل أي اشتراك، مع تقييم للمستوى.": "Thirty minutes before any subscription, with a level assessment.", "أربعة مسارات بمعيار خروج": "Four tracks with an exit standard", "الانتقال بتحقيق المعيار، لا بمرور الوقت.": "You move on by meeting the standard, not by the clock.", "وتقرير شهري لولي الأمر بالتقدم والخطوة التالية.": "Plus a monthly parent report with progress and the next step.", "مواعيد تناسبك": "Times that suit you", "حصص فردية أو جماعية، وأنت تختار عددها في الأسبوع.": "One-to-one or group, and you choose how many each week.", "المواعيد والروابط في بوابة خاصة بعد تسجيل الدخول.": "Times and links sit in a private portal after sign-in.", "اختر عدد الحلقات المناسب لوقتك. كل الباقات تشمل متابعة فردية وتحفيزًا مستمرًا ومواعيد مرنة.": "Choose the number of lessons that fits your time. Every package includes one-to-one follow-up, steady encouragement and flexible times.", "طرق الاشتراك المتاحة. لا تُنشر أرقام حسابات على الموقع، وتُحدَّد التفاصيل مع الإدارة.": "Available ways to subscribe. No account numbers are published on the site; details are set with the administration.", "لمن المجد؟": "Who is Al-Majd for?", "المسارات نفسها، ومعايير الخروج نفسها، لكل الأعمار من سن 4 سنوات.": "The same tracks and the same exit standards, for every age from 4 years up.", "الأطفال": "Children", "تأسيس بالحروف": "Foundations through the letters", "تلاوة وتجويد": "Recitation and tajweed", "حفظ بمقدار أسبوعي ثابت": "Memorization at a steady weekly portion", "النساء": "Women", "حصص فردية مع معلمات": "One-to-one lessons with female teachers", "المسارات الأربعة ومعايير الخروج": "The four tracks and their exit standards", "اختيار عدد الحصص والمواعيد": "Choosing the number of lessons and times", "الرجال": "Men", "حفظ ومراجعة وإتقان": "Memorization, revision and mastery", "غير الناطقين بالعربية": "Non-Arabic speakers", "معلمون متخصصون": "Specialist teachers", "تأسيس القراءة من الحروف": "Reading foundations from the letters", "تلاوة وحفظ بخطة واضحة": "Recitation and memorization on a clear plan", "نحن معك قبل الحصة وبعدها.": "We are with you before and after the lesson.", "للاستفسار والحجز وتغيير المواعيد، اتصل على 01148634038 أو من زر واتساب بالأسفل.": "For enquiries, booking and rescheduling, call 01148634038 or use the WhatsApp button below.", "تقرير بعد كل حصة وتقرير شهري لولي الأمر، وأي استفسار عن تقدم الطالب يُجاب عنه من الرقم نفسه.": "A report after every lesson and a monthly parent report; any question about progress is answered from the same number.", "مواعيد الحصص وروابط الاجتماعات في بوابة خاصة للطالب والمعلم بعد تسجيل الدخول، ولا تُنشر على الموقع العام.": "Lesson times and meeting links are in a private portal for student and teacher after sign-in, and are not published on the public site.", "ما تحتاج معرفته قبل البدء، ومنه سياسة التأجيل والاسترداد.": "What you need to know before starting, including postponement and refund policy.", "من سن 4 سنوات وطالع، أطفال وكبار. في الحصة التجريبية المجانية نقيّم المستوى ونحدد المسار.": "From age 4 up, children and adults. In the free trial lesson we assess the level and set the track.", "نعم، حصة مجانية مدتها 30 دقيقة، نتعرّف فيها على طريقة التعلم ونقيّم المستوى قبل أي اشتراك.": "Yes, a free 30-minute lesson to see how we teach and assess the level before any subscription.", "الاثنان متاحان: حصص فردية وجماعية عن بُعد، ويختار الطالب عددها في الأسبوع والمواعيد المناسبة.": "Both are available: one-to-one and group lessons online, with the student choosing how many each week and the times.", "يصل تقرير بعد كل حصة، وتقرير شهري لولي الأمر يوضح التقدم والخطوة التالية.": "A report arrives after every lesson, plus a monthly parent report showing progress and the next step.", "يمكن تأجيل الحصة بإشعار قبل موعدها بـ24 ساعة على الأقل، وتُعوَّض في موعد آخر.": "A lesson can be postponed with at least 24 hours' notice, and is made up at another time.", "حاضر: تُحسب الحصة. غائب دون اعتذار: تُحسب الحصة. معتذر قبل 24 ساعة على الأقل: لا تُحسب وتُعوَّض. غياب المعلم: تُعوَّض دون خصم مرتين.": "Present: the lesson counts. Absent without notice: it counts. Excused at least 24 hours ahead: it does not count and is made up. Teacher absence: made up, not deducted twice.", "استرداد كامل خلال أول 7 أيام من الاشتراك. بعده يُعاد المبلغ المتبقي بعد خصم قيمة الحصص التي تمت.": "A full refund within the first 7 days of subscribing. After that the remaining amount is returned minus the lessons already taken.", "الطرق المتاحة: تحويل بنكي، محافظ إلكترونية، وإنستاباي. لا تُنشر أرقام حسابات على الموقع، وتُحدَّد التفاصيل مع الإدارة.": "Available: bank transfer, mobile wallets and InstaPay. No account numbers are published on the site; details are set with the administration.", "الاشتراك شهري، ويختار الطالب عدد الحصص من الباقات المعروضة على الموقع.": "Subscriptions are monthly, and the student chooses the number of lessons from the packages shown on the site.", "ثلاثون دقيقة مجانًا دون أي التزام. تواصل عبر واتساب أو اتصال، أو املأ النموذج ونجهّز رسالتك جاهزة للإرسال.": "Thirty free minutes with no obligation. Reach us on WhatsApp or by phone, or fill the form and we prepare your message ready to send.", "املأ البيانات، وسيُفتح واتساب والرسالة مكتوبة جاهزة، اضغط إرسال فقط.": "Fill in the details; WhatsApp opens with the message written and ready, just press send.", "لم أحدد بعد": "Not decided yet", "لم أحدد، أريد تقييمًا": "Not sure, I want an assessment", "حصة تجريبية مجانية أولًا": "A free trial lesson first", "من أي سن يبدأ الطالب؟": "From what age can a student start?", "هل الحصة التجريبية مجانية فعلًا؟": "Is the trial lesson really free?", "هل الحصص فردية أم جماعية؟ وكم عددها في الأسبوع؟": "Are lessons one-to-one or group? How many each week?", "كيف أتابع تقدم الطالب؟": "How do I follow the student's progress?", "كيف أؤجل حصة؟": "How do I postpone a lesson?", "متى تُحسب الحصة؟": "When is a lesson counted?", "ما سياسة الاسترداد؟": "What is the refund policy?", "كيف أدفع؟": "How do I pay?", "هل الاشتراك شهري أم أسبوعي؟": "Is the subscription monthly or weekly?", "دقيقة واحدة · بدون تسجيل": "One minute · no sign-up", "ثلاثة اختيارات فقط، ويظهر لك المسار المقترح، وعدد الحصص في الأسبوع، وما يحدث في الشهر الأول.": "Three choices only, and you see the suggested track, how many lessons a week, and what happens in the first month.", "١. عمر الطالب": "1. Student's age", "٢. الهدف": "2. Goal", "٣. كم حصة في الأسبوع؟": "3. How many lessons a week?", "4 إلى 7": "4 to 7", "8 إلى 12": "8 to 12", "13 إلى 17": "13 to 17", "18 وأكثر": "18 and over", "قراءة من الصفر": "Reading from zero", "إتقان وإجازة": "Mastery and certification", "حصة واحدة": "One lesson", "حصتان": "Two lessons", "ثلاث حصص": "Three lessons", "ابدأ من جديد": "Start again", "حفظ": "Memorization", "تجويد": "Tajweed", "متابعة حقيقية، لا مجرد حصص: ست نقاط قصيرة، كلها من طريقة العمل الفعلية.": "Real follow-up, not just lessons: six short points, all from how we actually work.", "دخول البوابة": "Portal login", "البوابة": "Portal", "مجاني": "Free", "اسمعنا": "Send us", "تلاوتك": "your recitation", "أرسل تلاوة قصيرة على واتساب، ويصلك رد معلم بملاحظة على التلاوة. تسجيل الأطفال يكون من ولي الأمر.": "Send a short recitation on WhatsApp and a teacher replies with a note on it. Children are registered by a parent.", "أرسِل تلاوتك على واتساب": "Send your recitation on WhatsApp", "يصلك الرد خلال 48 ساعة.": "You get a reply within 48 hours.", "كل حصة تُسجَّل، وعليها يُبنى تقرير ولي الأمر.": "Every lesson is recorded, and the parent report is built on it.", "في كل حصة": "In every lesson", "الحضور والمقرر ودرجة الحفظ": "Attendance, portion and memorization score", "الخطأ المتكرر ومقدار المراجعة": "The recurring mistake and the revision amount", "الواجب وملاحظة المعلم": "Homework and the teacher's note", "كل شهر": "Every month", "ما أُنجز وتطور الدرجات": "What was completed and how the scores moved", "أكثر الأخطاء تكرارًا": "The most repeated mistakes", "حالة الباقة وتوصية المعلم": "Package status and the teacher's recommendation", "حاضر أو غائب دون اعتذار: تُحسب": "Present or absent without notice: it counts", "معتذر قبل 24 ساعة: تُعوَّض": "Excused 24 hours ahead: made up", "غياب المعلم: تُعوَّض": "Teacher absence: made up", "متابعة حقيقية، لا مجرد حصص.": "Real follow-up, not just lessons.", "وتقرير شهري لولي الأمر.": "Plus a monthly parent report.", "فردي أو جماعي، وأنت تختار العدد.": "One-to-one or group, and you choose how many.", "الأطفال: تأسيس وحفظ بأسلوب مشجّع": "Children: foundations and memorization, encouragingly taught", "النساء: حصص فردية مع معلمات": "Women: one-to-one lessons with female teachers", "الرجال: حفظ ومراجعة وإتقان": "Men: memorization, revision and mastery", "غير الناطقين بالعربية: معلمون متخصصون": "Non-Arabic speakers: specialist teachers", "واتساب أو اتصال: 01148634038": "WhatsApp or call: 01148634038", "مواعيد الحصص وروابطها في بوابة الطالب بعد الدخول": "Lesson times and links in the student portal after sign-in", "هل الحصة التجريبية مجانية؟": "Is the trial lesson free?", "نعم، 30 دقيقة مجانًا قبل أي اشتراك.": "Yes, 30 minutes free before any subscription.", "بإشعار قبل 24 ساعة على الأقل، وتُعوَّض في موعد آخر.": "With at least 24 hours' notice, made up at another time.", "استرداد كامل خلال أول 7 أيام، وبعدها يُعاد المتبقي بعد خصم الحصص التي تمت.": "A full refund within the first 7 days; after that the remainder is returned minus the lessons taken.", "تحويل بنكي، محافظ إلكترونية، أو إنستاباي. التفاصيل مع الإدارة.": "Bank transfer, e-wallets or InstaPay. Details with the administration.", "من 4 سنوات فأكثر، أطفال وكبار. التقييم في الحصة التجريبية.": "From age 4 up, children and adults. Assessed in the trial lesson.", "30 دقيقة مجانية وتقييم للمستوى.": "30 free minutes and a level assessment.", "حسب التقييم: تأسيس أو تجويد أو حفظ أو إتقان.": "By assessment: foundations, tajweed, memorization or mastery.", "فردية أو جماعية، وأنت تختار المواعيد.": "One-to-one or group, and you choose the times.", "تقرير بعد كل حصة، وتقرير شهري.": "A report after every lesson, plus a monthly report.", "ما أخذه في الحصة، والمطلوب قبل التالية.": "What was covered, and what comes next.", "التقدم خلال الشهر والقرب من معيار الخروج.": "Monthly progress and distance to the exit standard.", "أربع خطوات.": "Four steps.", "لكل معلم ملف تعريفي واضح.": "Every teacher has a clear profile.", "خطتي": "My plan", "المسارات": "Tracks", "رسائل الأولياء": "Parent messages", "قرآنٌ يُتلى ويُحفظ، خطوة بخطوة حتى الإتقان": "A Qur'an recited and memorised, step by step to mastery", "حصص فردية وجماعية بمواعيد مرنة من سن 4 سنوات، وتختار عدد حصصك في الأسبوع بنفسك، مع تقرير بعد كل حصة وتقرير شهري لولي الأمر.": "One-to-one and group lessons on flexible times from age 4; you choose how many lessons a week, with a report after every lesson and a monthly parent report.", "اطّلع على الباقات": "See the packages", "سن البداية": "Starting age", "بمواعيد مرنة": "Flexible times", "خطة حفظ شخصية": "A personal memorisation plan", "جرّب: ما الخطة المناسبة لك؟": "Try it: which plan suits you?", "اختر مستواك وعدد حصصك، وستظهر لك خطة مبدئية تُضبط نهائيًا في الحصة التجريبية.": "Pick your level and monthly lessons to see a draft plan, finalised in the trial lesson.", "١": "1", "٢": "2", "٣": "3", "مستوى الطالب الحالي": "The student's current level", "يبدأ من الحروف والقراءة": "Starts with letters and reading", "يقرأ ويحتاج تصحيح تلاوة وتجويد": "Reads, needs recitation and tajweed correction", "يحفظ أجزاء ويريد إكمال الحفظ": "Has memorised parts and wants to continue", "أتمّ الحفظ ويريد الإتقان والمراجعة": "Completed memorisation, wants mastery and revision", "عدد الحصص شهريًا": "Lessons per month", "4 حصص": "4 lessons", "8 حصص": "8 lessons", "12 حصة": "12 lessons", "16 حصة": "16 lessons", "هدف الطالب": "The student's goal", "بناء أساس صحيح بهدوء": "Building a sound foundation calmly", "حفظ منتظم مع تثبيت": "Steady memorisation with consolidation", "إتقان ومراجعة شاملة": "Mastery and full revision", "خطتك المبدئية": "Your draft plan", "ثبّت خطتي في الحصة التجريبية": "Set my plan in the trial lesson", "خطة إرشادية للتصور فقط؛ الخطة النهائية يضعها المعلم بعد تقييم الطالب في الحصة التجريبية.": "Guidance only; the teacher sets the final plan after assessing the student in the trial lesson.", "أربعة مسارات، ولكل مسار معيار خروج واضح": "Four tracks, each with a clear exit standard", "الانتقال من مسار إلى آخر يكون بتحقيق معيار الخروج في حصة سماع، لا بمرور الوقت.": "Moving between tracks happens by meeting the exit standard in a listening lesson, not by time passing.", "من الحروف الأولى حتى يقرأ الطالب بنفسه بثقة.": "From the first letters to confident independent reading.", "معيار الخروج: قراءة صفحة كاملة بأخطاء أقل من 5": "Exit standard: reading a full page with fewer than 5 mistakes", "أحكام التجويد بالتطبيق العملي أثناء التلاوة، حكمًا بعد حكم.": "Tajweed rules applied in practice while reciting, rule by rule.", "معيار الخروج: تطبيق 6 أحكام أساسية في صفحة كاملة": "Exit standard: applying 6 core rules across a full page", "مقدار أسبوعي ثابت مع مراجعة قريبة وبعيدة منتظمة.": "A fixed weekly portion with regular near and far revision.", "معيار الخروج: سماع صفحتين عشوائيتين بدقة 90%": "Exit standard: two random pages at 90% accuracy", "تثبيت الحفظ وضبط المتشابهات وتحضير الطالب للإجازة.": "Consolidating memorisation, mastering similar verses and preparing for certification.", "معيار الخروج: اجتياز اختبار سماع متصل": "Exit standard: passing a continuous listening test", "الباقات الشهرية": "Monthly packages", "اختر عدد الحلقات المناسب لوقتك": "Choose the number of lessons that fits your time", "تشمل جميع الباقات متابعة فردية وتحفيزًا مستمرًا ومواعيد مرنة.": "Every package includes one-to-one follow-up, steady encouragement and flexible times.", "طرق الدفع:": "Payment:", "تحويل بنكي · محافظ إلكترونية · إنستاباي — تُحدَّد التفاصيل مع الإدارة قبل السداد.": "Bank transfer · e-wallets · InstaPay — details are set with the administration before paying.", "رسائل حقيقية منشورة على صفحة الأكاديمية على فيسبوك، كما هي": "Real messages published on the academy's Facebook page, as they are", "صفحة الأكاديمية على فيسبوك": "The academy's Facebook page", "اسمعنا تلاوتك": "Send us your recitation", "أرسل مقطعًا صوتيًا قصيرًا من تلاوتك، وسنرد عليك بملاحظات واضحة.": "Send a short recording of your recitation and we reply with clear notes.", "أرسل تلاوتك على واتساب": "Send your recitation on WhatsApp", "أهم ما تحتاج معرفته": "What you need to know", "ماذا يحدث في الحصة التجريبية؟": "What happens in the trial lesson?", "30 دقيقة مجانًا من سن 4 سنوات: نتعرّف على الطالب، ونقيّم قراءته وحفظه، ونحدد مساره وخطته، دون التزام بالاشتراك.": "30 free minutes from age 4: we meet the student, assess reading and memorisation, and set the track and plan, with no obligation.", "كيف أتابع تقدم الطالب وأؤجّل حصة؟": "How do I follow progress and postpone a lesson?", "يصل تقرير بعد كل حصة وتقرير شهري لولي الأمر. والتأجيل بإشعار قبل الموعد بـ24 ساعة على الأقل، وتُعوّض الحصة في الشهر نفسه.": "A report after every lesson plus a monthly parent report. Postponement needs 24 hours' notice, and the lesson is made up in the same month.", "استرداد كامل خلال أول 7 أيام، وبعد ذلك المتبقي بعد خصم الحصص المنعقدة ورسوم التحويل.": "A full refund within the first 7 days; after that the remainder minus lessons held and transfer fees.", "ابدأ بحصة تجريبية مجانية": "Start with a free trial lesson", "30 دقيقة نتعرّف فيها على الطالب ونقيّم مستواه ونحدد مساره المناسب.": "30 minutes to meet the student, assess the level and set the right track.", "احجز على واتساب": "Book on WhatsApp", "أكاديمية المجد لتحفيظ القرآن الكريم وعلومه": "Al-Majd Academy for Qur'an memorisation and its sciences", "تعليم القرآن الكريم أونلاين للأطفال والكبار، بمسارات واضحة ومتابعة مستمرة.": "Qur'an learning online for children and adults, with clear tracks and steady follow-up.", "روابط سريعة": "Quick links", "تواصل معنا": "Contact us", "واتساب: ‎+201148634038": "WhatsApp: +201148634038", "حاسبة الختمة": "Khatma calculator", "اختر ما تريد ختمه وعدد الأسابيع، ويظهر لك مقدار الصفحات في الأسبوع.": "Pick what you want to complete and the number of weeks to see how many pages a week it takes.", "ما تريد ختمه": "What to complete", "جزء عمّ (23 صفحة)": "Juz' Amma (23 pages)", "المصحف كامل (604 صفحات)": "The full mushaf (604 pages)", "عدد الأسابيع": "Number of weeks", "حساب تقديري للصفحات الجديدة فقط، من غير المراجعة. الخطة النهائية يضعها المعلم بعد تقييم الطالب.": "An estimate for new pages only, without revision. The teacher sets the final plan after assessing the student."};
+  var btn = document.getElementById('langBtn');
+  var store = new WeakMap();
+  function walk(node){
+    var it = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var p = n.parentNode;
+        if(!p) return NodeFilter.FILTER_REJECT;
+        var tag = p.nodeName;
+        if(tag === 'SCRIPT' || tag === 'STYLE' || tag === 'OPTION') return NodeFilter.FILTER_REJECT;
+        return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var out = [], n;
+    while((n = it.nextNode())) out.push(n);
+    return out;
+  }
+  function toEN(){
+    walk(document.body).forEach(function(n){
+      var k = n.nodeValue.trim();
+      if(D[k]){
+        if(!store.has(n)) store.set(n, n.nodeValue);
+        n.nodeValue = n.nodeValue.replace(k, D[k]);
+      }
+    });
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+    btn.textContent = 'ع';
+  }
+  function toAR(){
+    walk(document.body).forEach(function(n){
+      if(store.has(n)) n.nodeValue = store.get(n);
+    });
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
+    btn.textContent = 'EN';
+  }
+  var en = false;
+  if(btn) btn.addEventListener('click', function(){ en = !en; en ? toEN() : toAR(); });
+  var ks = document.getElementById('kScope'), kw = document.getElementById('kWeeks'), ko = document.getElementById('kOut');
+  function calc(){
+    if(!ks || !kw || !ko) return;
+    var pages = parseInt(ks.value, 10), weeks = parseInt(kw.value, 10);
+    if(!weeks || weeks < 1){ ko.textContent = ''; return; }
+    var per = pages / weeks;
+    var r = Math.ceil(per * 10) / 10;
+    ko.textContent = (document.documentElement.lang === 'en')
+      ? ('About ' + r + ' pages a week')
+      : ('حوالي ' + r + ' صفحة في الأسبوع');
+  }
+  if(ks){ ks.addEventListener('change', calc); kw.addEventListener('input', calc); calc(); }
+})();
+</script>
+</body>
+</html>
