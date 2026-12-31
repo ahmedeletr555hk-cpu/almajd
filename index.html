@@ -111,9 +111,9 @@
 
   /* Hero */
   .hero{
-    background-color:var(--green-2);
-    background-image:var(--pattern),linear-gradient(160deg,var(--green-3),var(--green-2) 72%);
-    color:#fff; padding:52px 0 84px; overflow:hidden;
+    background-color:var(--cream);
+    background-image:linear-gradient(160deg,#fffdf7,var(--cream) 72%);
+    color:var(--ink); padding:52px 0 84px; overflow:hidden;
     border-bottom-left-radius:clamp(40px,7vw,88px);
   }
   @media(min-width:920px){ .hero{padding:72px 0 104px} }
@@ -124,8 +124,8 @@
     font-size:14.5px;padding:7px 20px;border-radius:10px;margin-bottom:22px;
   }
   .hero h1{font-size:clamp(36px,7vw,60px);line-height:1.3}
-  .hero h1 .hl{color:var(--gold)}
-  .hero .lead{color:#e2efe4;font-size:18.5px;margin-top:18px;max-width:35em}
+  .hero h1 .hl{color:var(--gold-dark)}
+  .hero .lead{color:var(--muted);font-size:18.5px;margin-top:18px;max-width:35em}
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
   .hero-cta .btn{flex:1 1 140px;padding-inline:14px;white-space:nowrap}
   @media(max-width:560px){ .hero-cta .btn{font-size:15px} }
@@ -133,12 +133,12 @@
   .hero-figure{position:relative;margin:0}
   .hero-figure::before{
     content:"";position:absolute;inset:-14px auto auto -14px;width:76px;height:76px;
-    border:2px solid rgba(223,169,63,.4);transform:rotate(45deg);border-radius:12px;
+    border:2px solid rgba(20,83,45,.22);transform:rotate(45deg);border-radius:12px;
   }
   .hero-img{
     position:relative;border-radius:28px;width:100%;height:auto;
-    border:5px solid rgba(243,221,186,.45);
-    box-shadow:0 24px 50px rgba(0,0,0,.35);
+    border:5px solid rgba(20,83,45,.12);
+    box-shadow:0 18px 40px rgba(20,83,45,.16);
   }
 
   /* Stats strip */
@@ -598,6 +598,32 @@
   </section>
 
   <!-- الأسئلة الشائعة -->
+  <section id="support" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>الدعم</h2>
+        <p>إحنا معاك قبل الحصة وبعدها.</p>
+      </div>
+      <div class="reports">
+        <div class="report">
+          <h3>دعم على واتساب</h3>
+          <p>للاستفسار والحجز وتغيير المواعيد، كلمنا على 01148634038 أو من زرار الواتساب تحت.</p>
+        </div>
+        <div class="report">
+          <h3>متابعة الحصص</h3>
+          <p>تقرير بعد كل حصة، وتقرير شهري لولي الأمر، وأي استفسار عن تقدم الطالب بنرد عليه من نفس الرقم.</p>
+        </div>
+      </div>
+      <div class="reports">
+        <div class="report">
+          <h3>خصوصية الطالب</h3>
+          <p>مواعيد حصص كل طالب وروابط الاجتماعات مكانها بوابة خاصة بالطالب والمعلم بعد تسجيل الدخول، ومش منشورة على الموقع العام.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <div class="sec-head">
