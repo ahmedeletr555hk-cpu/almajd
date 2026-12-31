@@ -438,6 +438,28 @@ footer{padding-top:36px}.price .btn{margin-top:12px}
 html[lang="en"] #report .rep-title:after{content:"Al-Majd Academy"}
 @media(max-width:520px){#report .rep-meta{grid-template-columns:repeat(2,1fr);padding:14px 16px}#report .rep-stars{grid-template-columns:1fr;padding:14px 16px 2px}#report .rep-top{padding:14px 16px}#report .rep-title{font-size:17px}#report .rep-body{padding:4px 16px 0}}
 </style>
+<style>
+#report .phone-wrap{display:flex;justify-content:center;padding:6px 0 0}
+#report .phone{width:352px;max-width:100%;background:#10201a;border-radius:42px;padding:12px;box-shadow:0 26px 60px rgba(11,61,46,.30),0 0 0 1px rgba(11,61,46,.25)}
+#report .phone-screen{position:relative;background:#fff;border-radius:32px;overflow:hidden}
+#report .phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:104px;height:20px;background:#10201a;border-radius:0 0 14px 14px;z-index:3}
+#report .phone .rep-card{max-width:none;margin:0;border:none;border-radius:0;box-shadow:none}
+#report .phone .rep-top{padding:26px 14px 12px}
+#report .phone .rep-title{font-size:15px}
+#report .phone .rep-title:after{font-size:9px;letter-spacing:1.4px}
+#report .phone .rep-badge{font-size:10px;padding:4px 9px}
+#report .phone .rep-meta{grid-template-columns:repeat(2,1fr);gap:8px;padding:11px 14px}
+#report .phone .rep-meta span{font-size:10.5px}
+#report .phone .rep-meta b{font-size:13px}
+#report .phone .rep-body{padding:2px 14px 0}
+#report .phone .rep-row{font-size:13px;padding:9px 0}
+#report .phone .rep-stars{grid-template-columns:1fr;gap:7px;padding:11px 14px 2px}
+#report .phone .rep-stars>div{padding:7px 10px;border-radius:10px}
+#report .phone .rep-stars span:first-child{font-size:11.5px}
+#report .phone .rep-stars .st{font-size:13px}
+#report .phone .note{padding:8px 14px 14px;font-size:10.5px;line-height:1.6}
+@media(max-width:520px){#report .phone{width:100%;border-radius:34px;padding:9px}#report .phone-screen{border-radius:26px}}
+</style>
 </head>
 <body>
 
@@ -513,7 +535,7 @@ html[lang="en"] #report .rep-title:after{content:"Al-Majd Academy"}
 <section id="report">
   <div class="wrap">
     <div class="sec-head"><div class="kicker">متابعة الطالب</div><h2>تقرير بعد كل حصة وتقرير شهري</h2><p>هذا هو شكل التقرير الذي يصلك بعد كل حصة.</p></div>
-    <div class="rep-card reveal">
+    <div class="phone-wrap"><div class="phone"><div class="phone-screen"><div class="phone-notch" aria-hidden="true"></div><div class="rep-card reveal">
       <div class="rep-top">
         <div class="rep-title">تقرير حصة</div>
         <div class="rep-badge">مثال توضيحي</div>
@@ -536,7 +558,7 @@ html[lang="en"] #report .rep-title:after{content:"Al-Majd Academy"}
         <div><span>التفاعل</span><span class="st"><em class="on">★</em><em class="on">★</em><em class="on">★</em><em class="on">★</em><em>★</em></span></div>
       </div>
       <p class="note">نموذج للشكل فقط، وليس بيانات طالب حقيقي. التقرير الحقيقي يصلك بعد كل حصة.</p>
-    </div>
+    </div></div></div></div>
   </div>
 </section>
 
