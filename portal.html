@@ -265,7 +265,11 @@ td .chip.gold{background:#fdf3e2; border-color:#eed6a8; color:#8a5a06}
         <h1 id="pageTitle">الرئيسية</h1>
         <p id="pageSub">نظرة سريعة على حصص النهاردة والطلاب</p>
       </div>
-      <div class="demo-badge">بيانات تجريبية — للمعاينة فقط</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="demo-badge">بيانات تجريبية — للمعاينة فقط</div>
+        <button id="authBtn" class="btn sm" type="button">دخول بحساب جوجل</button>
+        <span id="authState" class="pill">مش متصل</span>
+      </div>
     </div>
 
     <!-- ===== home ===== -->
@@ -566,6 +570,76 @@ td .chip.gold{background:#fdf3e2; border-color:#eed6a8; color:#8a5a06}
     });
   });
 })();
+</script>
+<script type="module">
+const cfg = {
+  apiKey: "AIzaSyCprRfG8b6MpuFbj9Aqil5vvAWtFOd9lXU",
+  authDomain: "al-majd-academy.firebaseapp.com",
+  projectId: "al-majd-academy",
+  storageBucket: "al-majd-academy.firebasestorage.app",
+  messagingSenderId: "214582914916",
+  appId: "1:214582914916:web:51372c705189cd53fa5471",
+  measurementId: "G-PMD3GCSY1R"
+};
+const btn = document.getElementById('authBtn');
+const state = document.getElementById('authState');
+window.__fb = { status: 'loading' };
+try {
+  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } =
+    await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+  const { getFirestore, collection, getDocs, limit, query } =
+    await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+
+  const app = initializeApp(cfg);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+  window.__fb.status = 'ready';
+
+  function paint(user) {
+    if (user) {
+      state.textContent = user.email;
+      state.className = 'pill live';
+      btn.textContent = 'تسجيل الخروج';
+      window.__fb.user = user.email;
+    } else {
+      state.textContent = 'مش متصل';
+      state.className = 'pill';
+      btn.textContent = 'دخول بحساب جوجل';
+      window.__fb.user = null;
+    }
+  }
+
+  btn.addEventListener('click', async () => {
+    try {
+      if (auth.currentUser) { await signOut(auth); return; }
+      state.textContent = 'بيفتح نافذة جوجل...';
+      await signInWithPopup(auth, provider);
+    } catch (e) {
+      state.textContent = 'الدخول محتاج تفعيل الدومين';
+      state.className = 'pill wait';
+      window.__fb.error = e.code || String(e);
+      console.warn('auth error', e.code || e);
+    }
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+    paint(user);
+    if (!user) return;
+    try {
+      const snap = await getDocs(query(collection(db, 'students'), limit(1)));
+      window.__fb.firestore = 'ok:' + snap.size;
+    } catch (e) {
+      window.__fb.firestore = 'blocked:' + (e.code || 'error');
+      console.warn('firestore error', e.code || e);
+    }
+  });
+} catch (e) {
+  window.__fb.status = 'failed';
+  window.__fb.error = String(e);
+  console.warn('firebase init failed', e);
+}
 </script>
 </body>
 </html>
