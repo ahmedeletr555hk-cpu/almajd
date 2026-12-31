@@ -419,6 +419,7 @@ footer{padding-top:36px}.price .btn{margin-top:12px}
   #khatma .note{font-size:13px;color:#5b6b60;margin-top:8px}
   .logo .mark{overflow:hidden}
   .logo .mark img{width:100%;height:100%;object-fit:contain;display:block}
+@media(min-width:641px){body{padding-bottom:96px}footer{padding-bottom:124px}}
 </style>
 
 <style>
@@ -559,13 +560,12 @@ footer .foot-logo{width:58px;height:58px;border-radius:50%;object-fit:cover;disp
 #start .st-num{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(11,61,46,.08);color:var(--green,#0b3d2e);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 #start p{margin:0;font-size:14px;line-height:1.7;color:#33453c}
 @media(max-width:700px){#start .start-strip{grid-template-columns:1fr;gap:12px;padding:16px 0}#start p{font-size:13.5px}}
-.rec-btn{position:fixed;inset-inline-start:92px;bottom:26px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.97);border:1px solid var(--line,#e7dfcf);border-radius:999px;padding:7px 13px 7px 10px;font:inherit;font-size:12.5px;font-weight:700;color:var(--green,#0b3d2e);box-shadow:0 8px 20px rgba(11,61,46,.14);cursor:pointer;max-width:calc(100% - 170px)}
-.rec-btn .rec-ico{width:26px;height:26px;border-radius:50%;background:var(--green,#0b3d2e);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
-.rec-btn .rec-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec-btn.is-on{width:46px;height:46px;padding:0;gap:0;justify-content:center;border-radius:50%}
-.rec-btn.is-on .rec-txt{display:none}
-.rec-btn.is-on .rec-ico{width:46px;height:46px;background:transparent}
-@media(max-width:520px){.rec-btn{font-size:11.5px;padding:6px 11px 6px 8px;bottom:24px;inset-inline-start:88px}}
+.rec-btn{position:fixed;right:14px;bottom:26px;z-index:60;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.97);border:1px solid var(--line,#e7dfcf);color:var(--green,#0b3d2e);box-shadow:0 8px 20px rgba(11,61,46,.16);cursor:pointer;padding:0}
+.rec-btn .rec-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%}
+.rec-btn .rec-lbl{position:absolute;right:0;bottom:56px;white-space:nowrap;background:rgba(11,61,46,.94);color:#fff;font-size:11.5px;font-weight:700;line-height:1;padding:7px 11px;border-radius:999px;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none}
+.rec-btn.show-lbl .rec-lbl,.rec-btn:hover .rec-lbl,.rec-btn:focus-visible .rec-lbl{opacity:1;transform:none}
+.rec-btn:focus-visible{outline:2px solid var(--gold,#c9a45c);outline-offset:2px}
+@media(max-width:520px){.rec-btn{bottom:24px;right:12px}}
 </style>
 </head>
 <body>
@@ -1023,8 +1023,8 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   setActive();
 })();
 </script>
-<button id="recBtn" class="rec-btn is-off" type="button" aria-pressed="false" aria-label="تلاوة — مشاري راشد العفاسي" title="تلاوة — مشاري راشد العفاسي">
-  <span class="rec-ico" aria-hidden="true"></span><span class="rec-txt">تلاوة — مشاري راشد العفاسي</span>
+<button id="recBtn" class="rec-btn" type="button" aria-pressed="false" aria-label="تلاوة — مشاري راشد العفاسي" title="تلاوة — مشاري راشد العفاسي">
+  <span class="rec-ico" aria-hidden="true"></span><span class="rec-lbl">تلاوة — مشاري راشد العفاسي</span>
 </button>
 <audio id="recAudio" preload="none" playsinline src="https://everyayah.com/data/Alafasy_128kbps/085021.mp3"></audio>
 <script>
@@ -1038,7 +1038,7 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   var PLAY='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.3v13.4L18.4 12z" fill="currentColor"/></svg>';
   function paint(){
     var on=!a.paused;
-    b.classList.toggle("is-on",on); b.classList.toggle("is-off",!on);
+    b.classList.toggle("is-on",on);
     b.setAttribute("aria-pressed",on?"true":"false");
     b.setAttribute("aria-label",(on?"إيقاف":"تشغيل")+" تلاوة — مشاري راشد العفاسي");
     ico.innerHTML=on?PAUSE:PLAY;
@@ -1046,8 +1046,10 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   function save(on){try{localStorage.setItem("majdRec",on?"1":"0")}catch(e){}}
   a.addEventListener("ended",function(){i=(i+1)%SRC.length;a.src=SRC[i];a.play().then(paint).catch(function(){paint();});});
   a.addEventListener("play",paint);a.addEventListener("pause",paint);
+  var lt;
+  function flash(){b.classList.add("show-lbl");clearTimeout(lt);lt=setTimeout(function(){b.classList.remove("show-lbl")},3200);}
   b.addEventListener("click",function(e){
-    e.stopPropagation();
+    e.stopPropagation();flash();
     if(a.paused){a.play().then(function(){save(true);paint();}).catch(function(){});}
     else{a.pause();save(false);paint();}
   });
