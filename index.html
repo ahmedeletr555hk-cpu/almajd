@@ -382,6 +382,46 @@ footer{padding-top:36px}.price .btn{margin-top:12px}
   .logo .mark{overflow:hidden}
   .logo .mark img{width:100%;height:100%;object-fit:contain;display:block}
 </style>
+<style>
+#plan-top .plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+#plan-top .plan-step{background:#fff;border:1px solid #e6dfcf;border-radius:14px;padding:14px}
+#plan-top .plan-step h3{margin:8px 0 6px;font-size:17px}
+#plan-top .plan-step p{margin:0;font-size:14px;line-height:1.7;color:#4b5a52}
+#plan-top .plan-step .num{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border-radius:50%;background:#0b3d2e;color:#fff;font-size:14px}
+#plan-top .sample-report{margin-top:22px;border:1px dashed #c9a45c;border-radius:14px;padding:14px;background:#fffdf7}
+#plan-top .sr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#plan-top .sr-badge{font-size:12px;padding:3px 10px;border-radius:999px;background:#c9a45c;color:#1c2a24}
+#plan-top .sample-report ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+#plan-top .sample-report li{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px solid #f0e9d8;padding-bottom:6px}
+#plan-top .sample-report li b{color:#7a6a3f;font-weight:500}
+@media(max-width:1000px){#plan-top .plan-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){#plan-top .plan-grid{grid-template-columns:1fr}}
+</style>
+<style>
+/* khatma card fixes */
+#khatma .card{padding:22px 18px}
+#khatma h3{margin:0 0 6px}
+#khatma > .wrap > .card > p:first-of-type{margin:0 0 12px}
+#khatma .calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+#khatma .calc>div{min-width:0}
+#khatma label{margin-bottom:6px}
+#khatma select,#khatma input{width:100%;box-sizing:border-box;height:46px;min-height:46px;padding:0 12px;font-size:15px}
+#khatma .out{margin-top:12px;font-size:17px}
+#khatma .note{margin-top:6px}
+#khatma + section{padding-top:54px}
+@media(max-width:420px){#khatma select,#khatma input{font-size:13.5px;padding:0 8px}}
+/* track cards: two per screen on phones */
+@media(max-width:520px){
+ #tracks .g4{grid-template-columns:repeat(2,1fr);gap:10px}
+ #tracks .track{padding:12px 10px;border-radius:16px}
+ #tracks .art-banner{margin:-12px -10px 10px;border-radius:16px 16px 0 0}
+ #tracks .art-banner svg{height:76px;transform:scale(.9)}
+ #tracks .track h3{font-size:15px;margin:4px 0 4px;line-height:1.35}
+ #tracks .track p{font-size:12.5px;line-height:1.5;margin:0 0 6px}
+ #tracks .track li{font-size:11.5px;line-height:1.4}
+ #tracks .track:before{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -456,10 +496,35 @@ footer{padding-top:36px}.price .btn{margin-top:12px}
 </section>
 
 
+<section id="plan-top">
+  <div class="wrap">
+    <div class="card reveal">
+      <div class="kicker">خطة الحفظ</div>
+      <h2>خطة واضحة من أول حصة</h2>
+      <div class="plan-grid">
+        <div class="plan-step"><span class="num">١</span><h3>تقييم في الحصة التجريبية</h3><p>نعرف المستوى ونحدد المسار المناسب.</p></div>
+        <div class="plan-step"><span class="num">٢</span><h3>مقدار أسبوعي ثابت</h3><p>مقدار الحفظ الجديد يتحدد مع المعلم حسب مستوى الطالب.</p></div>
+        <div class="plan-step"><span class="num">٣</span><h3>مراجعة قريبة وبعيدة</h3><p>مراجعة منتظمة لما سبق حتى يثبت المحفوظ.</p></div>
+        <div class="plan-step"><span class="num">٤</span><h3>اختبار سماع</h3><p>قياس الإتقان بالسماع قبل الانتقال للمرحلة التالية.</p></div>
+      </div>
+      <p class="note" style="margin-top:18px">خطة الحفظ يضعها المعلم بعد التقييم. <a href="#khatma">احسب كم صفحة في الأسبوع</a> لتقدير المدة.</p>
+      <div class="sample-report">
+        <div class="sr-head"><strong>تقرير الطالب — مثال توضيحي</strong><span class="sr-badge">مثال توضيحي</span></div>
+        <ul>
+          <li><span>الحضور</span><b>— حصص الشهر</b></li>
+          <li><span>التسميع</span><b>— مقدار الحفظ الجديد</b></li>
+          <li><span>المراجعة</span><b>— ما تم تثبيته</b></li>
+          <li><span>ملاحظة المعلم</span><b>— الخطوة التالية</b></li>
+        </ul>
+        <p class="note">نموذج للشكل فقط، وليس بيانات طالب حقيقي. التقرير الحقيقي يصلك بعد كل حصة.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="khatma">
   <div class="wrap">
     <div class="card reveal">
-      <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></div>
+      
       <h3>حاسبة الختمة</h3>
       <p>اختر ما تريد ختمه وعدد الأسابيع، ويظهر لك مقدار الصفحات في الأسبوع.</p>
       <div class="calc">
