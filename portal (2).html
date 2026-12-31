@@ -659,15 +659,19 @@ try {
   }
 
   async function renderTeacherPanel(uid) {
-    let snap;
+    const rows = [];
     try {
-      snap = await getDocs(query(collection(db, 'lessons'), where('teacherUid', '==', uid), limit(20)));
+      const mine = await getDocs(query(collection(db, 'students'), where('teacherUid', '==', uid), limit(50)));
+      const studentIds = [];
+      mine.forEach(d => studentIds.push(d.id));
+      for (const sid of studentIds) {
+        const ls = await getDocs(query(collection(db, 'lessons'), where('studentUid', '==', sid), limit(20)));
+        ls.forEach(d => rows.push({ path: d.id, data: d.data() }));
+      }
     } catch (e) {
       window.__fb.panel = 'denied:' + (e.code || 'error');
       return;
     }
-    const rows = [];
-    snap.forEach(d => rows.push({ path: d.id, data: d.data() }));
     window.__fb.panel = 'lessons:' + rows.length;
 
     const wrap = el('div', 'row');
@@ -701,6 +705,11 @@ try {
         b.style.minHeight = '44px';
         b.style.padding = '0 16px';
         b.addEventListener('click', async () => {
+          if ((lesson.attendance || '') === val) {
+            status.textContent = 'الحضور مسجل بالفعل: ' + label;
+            status.className = 'pill wait';
+            return;
+          }
           b.disabled = true;
           try {
             await updateDoc(doc(db, 'lessons', r.path), {
@@ -708,6 +717,7 @@ try {
               attendanceMarkedAt: serverTimestamp(),
               updatedAt: serverTimestamp()
             });
+            lesson.attendance = val;
             status.textContent = 'الحضور الحالي: ' + label;
             status.className = '';
             window.__fb.lastWrite = 'attendance:' + val;
