@@ -1053,18 +1053,16 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
     if(a.paused){a.play().then(function(){save(true);paint();}).catch(function(){});}
     else{a.pause();save(false);paint();}
   });
-  function go(){
-    a.play().then(function(){save(true);paint();}).catch(function(){paint();});
-  }
   function arm(){
     if(localStorage.getItem("majdRec")==="0") return;
-    var evs=["pointerdown","touchstart","scroll","wheel","keydown"];
-    function once(){
-      evs.forEach(function(n){document.removeEventListener(n,once,true);});
-      if(a.paused) go();
+    var evs=["pointerdown","touchstart","touchend","scroll","wheel","keydown","click"];
+    function detach(){evs.forEach(function(n){document.removeEventListener(n,tryPlay,true);});}
+    function tryPlay(){
+      if(!a.paused){detach();return;}
+      a.play().then(function(){save(true);paint();detach();}).catch(function(){});
     }
-    evs.forEach(function(n){document.addEventListener(n,once,{capture:true,passive:true});});
-    if(a.paused){a.play().then(function(){save(true);paint();}).catch(function(){});}
+    evs.forEach(function(n){document.addEventListener(n,tryPlay,{capture:true,passive:true});});
+    a.play().then(function(){save(true);paint();detach();}).catch(function(){});
   }
   paint();arm();
 })();
