@@ -587,7 +587,7 @@ try {
   const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
   const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut } =
     await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
-  const { getFirestore, collection, getDocs, limit, query, where } =
+  const { getFirestore, collection, getDocs, limit, query, where, doc, updateDoc, serverTimestamp } =
     await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
 
   const app = initializeApp(cfg);
@@ -651,6 +651,106 @@ try {
   const liveOut = document.getElementById('liveOut');
   function setLive(txt, cls) { liveState.textContent = txt; liveState.className = 'pill ' + (cls || ''); }
 
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function renderTeacherPanel(rows) {
+    const wrap = el('div', 'row');
+    wrap.id = 'teacherPanel';
+    const head = el('div', 'who');
+    head.appendChild(el('b', null, 'حصص طلابي — سجّل الحضور وابعت التقرير'));
+    head.appendChild(el('span', null, 'التعديل مسموح لحصص طلابك أنت بس، والقواعد بترفض غير كده.'));
+    wrap.appendChild(head);
+
+    rows.forEach(r => {
+      const lesson = r.data;
+      const box = el('div', 'note');
+      box.style.marginTop = '10px';
+      const title = el('div', null, (lesson.title || r.path) + ' — ' + (lesson.date || ''));
+      title.style.fontWeight = '700';
+      title.style.marginBottom = '8px';
+      box.appendChild(title);
+
+      const status = el('div', null, 'الحضور الحالي: ' + (lesson.attendance || 'غير مسجل'));
+      status.id = 'att-' + r.path;
+      status.style.marginBottom = '8px';
+      box.appendChild(status);
+
+      const bar = el('div');
+      bar.style.display = 'flex';
+      bar.style.gap = '8px';
+      bar.style.flexWrap = 'wrap';
+      [['present', 'حاضر'], ['absent', 'غايب'], ['excused', 'معتذر']].forEach(([val, label]) => {
+        const b = el('button', null, label);
+        b.type = 'button';
+        b.style.minHeight = '44px';
+        b.style.padding = '0 16px';
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          try {
+            await updateDoc(doc(db, 'lessons', r.path), {
+              attendance: val,
+              attendanceMarkedAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            status.textContent = 'الحضور الحالي: ' + label;
+            status.className = '';
+            window.__fb.lastWrite = 'attendance:' + val;
+          } catch (e) {
+            status.textContent = 'مرفوض: ' + (e.code || e.message || 'error');
+            status.className = 'pill wait';
+            window.__fb.lastWrite = 'denied:' + (e.code || 'error');
+          }
+          b.disabled = false;
+        });
+        bar.appendChild(b);
+      });
+      box.appendChild(bar);
+
+      const ta = el('textarea');
+      ta.rows = 2;
+      ta.placeholder = 'تقرير الحصة (اختياري)';
+      ta.style.width = '100%';
+      ta.style.marginTop = '10px';
+      ta.style.padding = '10px';
+      ta.style.borderRadius = '12px';
+      ta.style.border = '1px solid #d7dbe7';
+      ta.style.font = 'inherit';
+      box.appendChild(ta);
+
+      const send = el('button', null, 'إرسال التقرير');
+      send.type = 'button';
+      send.style.minHeight = '44px';
+      send.style.marginTop = '8px';
+      const res = el('div', null, '');
+      res.style.marginTop = '8px';
+      send.addEventListener('click', async () => {
+        send.disabled = true;
+        try {
+          await updateDoc(doc(db, 'lessons', r.path), {
+            teacherNote: ta.value.trim(),
+            updatedAt: serverTimestamp()
+          });
+          res.textContent = 'اتحفظ التقرير.';
+          window.__fb.lastWrite = 'report';
+        } catch (e) {
+          res.textContent = 'مرفوض: ' + (e.code || e.message || 'error');
+          window.__fb.lastWrite = 'denied:' + (e.code || 'error');
+        }
+        send.disabled = false;
+      });
+      box.appendChild(send);
+      box.appendChild(res);
+      wrap.appendChild(box);
+    });
+
+    liveOut.appendChild(wrap);
+  }
+
   onAuthStateChanged(auth, async (user) => {
     paint(user);
     liveOut.replaceChildren();
@@ -701,6 +801,7 @@ try {
           who.appendChild(b); who.appendChild(sp); row.appendChild(who);
           liveOut.appendChild(row);
         });
+        if (role === 'teacher') renderTeacherPanel(rows);
       }
     } catch (e) {
       window.__fb.firestore = 'blocked:' + (e.code || 'error');
