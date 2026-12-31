@@ -587,7 +587,7 @@ try {
   const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
   const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut } =
     await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
-  const { getFirestore, collection, getDocs, limit, query } =
+  const { getFirestore, collection, getDocs, limit, query, where } =
     await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
 
   const app = initializeApp(cfg);
@@ -653,7 +653,7 @@ try {
 
   onAuthStateChanged(auth, async (user) => {
     paint(user);
-    liveOut.innerHTML = '';
+    liveOut.replaceChildren();
     if (!user) { setLive('مستني تسجيل الدخول'); return; }
     setLive('بقرا من Firestore...', 'wait');
     try {
@@ -661,13 +661,18 @@ try {
       window.__fb.role = role;
       if (!role) {
         setLive('الحساب مسجل بس مفيش له دور', 'wait');
-        liveOut.innerHTML = '<div class="note">الحساب ده اتسجل دخول، بس مفيش له دور (معلم/طالب/إدارة) في الـclaims. من غير الدور، القواعد بترفض أي قراءة — وده المقصود.</div>';
+        const n1 = document.createElement('div'); n1.className = 'note';
+        n1.textContent = 'الحساب ده اتسجل دخول، بس مفيش له دور (معلم/طالب/إدارة) في الـclaims. من غير الدور، القواعد بترفض أي قراءة — وده المقصود.';
+        liveOut.replaceChildren(n1);
         window.__fb.firestore = 'no-claim';
         return;
       }
       const rows = [];
       if (role === 'student') {
-        const snap = await getDocs(query(collection(db, 'lessons'), limit(20)));
+        const snap = await getDocs(query(collection(db, 'lessons'), where('studentUid', '==', user.uid), limit(20)));
+        snap.forEach(d => rows.push({ path: d.id, data: d.data() }));
+      } else if (role === 'teacher') {
+        const snap = await getDocs(query(collection(db, 'students'), where('teacherUid', '==', user.uid), limit(20)));
         snap.forEach(d => rows.push({ path: d.id, data: d.data() }));
       } else {
         const snap = await getDocs(query(collection(db, 'students'), limit(20)));
@@ -676,19 +681,33 @@ try {
       window.__fb.firestore = 'ok:' + rows.length;
       setLive('متصل — ' + rows.length + ' صف', 'live');
       if (!rows.length) {
-        liveOut.innerHTML = '<div class="note">الدور: ' + role + ' — مفيش صفوف لسه في قاعدة البيانات.</div>';
+        const n2 = document.createElement('div'); n2.className = 'note';
+        n2.textContent = 'الدور: ' + role + ' — مفيش صفوف لسه في قاعدة البيانات.';
+        liveOut.replaceChildren(n2);
       } else {
-        liveOut.innerHTML = rows.map(r => {
+        liveOut.replaceChildren();
+        rows.forEach(r => {
           const name = r.data.name || r.data.title || r.path;
           const bits = Object.keys(r.data).filter(k => typeof r.data[k] === 'string').slice(0,3)
             .map(k => k + ': ' + r.data[k]).join(' · ');
-          return '<div class="row"><div class="who"><b>' + name + '</b><span>' + bits + '</span></div></div>';
-        }).join('');
+          const row = document.createElement('div');
+          row.className = 'row';
+          const who = document.createElement('div');
+          who.className = 'who';
+          const b = document.createElement('b');
+          b.textContent = String(name);
+          const sp = document.createElement('span');
+          sp.textContent = String(bits);
+          who.appendChild(b); who.appendChild(sp); row.appendChild(who);
+          liveOut.appendChild(row);
+        });
       }
     } catch (e) {
       window.__fb.firestore = 'blocked:' + (e.code || 'error');
       setLive('القراءة مرفوضة', 'wait');
-      liveOut.innerHTML = '<div class="note">القواعد رفضت القراءة (' + (e.code || 'error') + '). ده متوقع لو الدور مش متسجل في الـclaims.</div>';
+      const n3 = document.createElement('div'); n3.className = 'note';
+      n3.textContent = 'القواعد رفضت القراءة (' + (e.code || 'error') + '). ده متوقع لو الدور مش متسجل في الـclaims.';
+      liveOut.replaceChildren(n3);
       console.warn('firestore error', e.code || e);
     }
   });
